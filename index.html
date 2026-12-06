@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-LKPD Bioteknologi Modern: Insulin Rekombinan</title>
+<style>
+:root{
+  --bg:#f6f8f7; --card:#ffffff; --ink:#15241f; --ink2:#4a5a54;
+  --line:#d8e3de; --accent:#0f6d5c; --accent2:#e6f2ef; --accent3:#0b5447;
+  --warn:#8a5a00; --warnbg:#fdf4e3; --ok:#16704a; --okbg:#e3f3ea;
+  --bad:#9b2c2c; --badbg:#fbeaea; --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+
+/* ---------- header ---------- */
+header.top{
+  background:var(--accent); color:#fff; padding:20px 0 16px;
+  position:relative;
+}
+header.top .wrap{padding-bottom:0}
+header.top .eyebrow{
+  font-size:12px; letter-spacing:.09em; text-transform:uppercase;
+  opacity:.85; margin:0 0 6px;
+}
+header.top h1{font-size:21px; line-height:1.3; margin:0 0 4px; font-weight:650}
+header.top p.sub{margin:0; font-size:14px; opacity:.9}
+
+/* ---------- nav ---------- */
+nav.tabs{
+  position:sticky; top:0; z-index:50; background:var(--accent3);
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+nav.tabs ul{display:flex; gap:0; list-style:none; margin:0; padding:0; min-width:max-content}
+nav.tabs button{
+  appearance:none; background:transparent; border:0; border-bottom:3px solid transparent;
+  color:rgba(255,255,255,.78); font:inherit; font-size:13.5px; font-weight:550;
+  padding:12px 14px; cursor:pointer; white-space:nowrap;
+}
+nav.tabs button[aria-selected="true"]{color:#fff; border-bottom-color:#8fd9c6; background:rgba(255,255,255,.07)}
+nav.tabs button .dot{
+  display:inline-block; width:7px; height:7px; border-radius:50%;
+  background:#8fd9c6; margin-left:6px; opacity:0; transition:opacity .2s;
+}
+nav.tabs button.done .dot{opacity:1}
+
+/* ---------- panels ---------- */
+.panel{display:none; padding-top:22px}
+.panel.active{display:block}
+h2.sec{
+  font-size:19px; margin:0 0 4px; line-height:1.3; color:var(--accent3);
+  font-weight:650;
+}
+p.lede{margin:0 0 20px; color:var(--ink2); font-size:15px}
+h3{font-size:16.5px; margin:28px 0 10px; line-height:1.35; font-weight:620}
+h4{font-size:15px; margin:20px 0 8px; font-weight:620}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px; padding-left:22px}
+li{margin:0 0 7px}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px; margin:0 0 18px;
+}
+.card > :last-child{margin-bottom:0}
+.card.stim{border-left:4px solid var(--accent)}
+.tag{
+  display:inline-block; font-size:11.5px; font-weight:650; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--accent3); background:var(--accent2);
+  padding:3px 9px; border-radius:20px; margin:0 0 10px;
+}
+.tag.task{background:#fff3d9; color:#8a5a00}
+.tag.tp{background:#e9e6ff; color:#4b3fa0}
+
+/* ---------- slot sematan ---------- */
+.slot{
+  border:2px dashed #b9cdc6; border-radius:var(--radius); background:#fbfdfc;
+  padding:14px; margin:0 0 18px; font-size:14.5px; color:var(--ink2);
+}
+.slot b{display:block; color:var(--accent3); font-size:13px; letter-spacing:.04em;
+  text-transform:uppercase; margin-bottom:6px}
+.slot code{
+  display:block; background:#edf3f1; border-radius:6px; padding:8px 10px;
+  margin-top:8px; font-size:12px; white-space:pre-wrap; word-break:break-all;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:#2b3b36;
+}
+
+/* ---------- tables ---------- */
+.tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 16px;
+  border:1px solid var(--line); border-radius:var(--radius); background:#fff}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:480px}
+th,td{border-bottom:1px solid var(--line); border-right:1px solid var(--line);
+  padding:9px 11px; text-align:left; vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--accent2); color:var(--accent3); font-weight:650; font-size:13.5px}
+table.data{min-width:0}
+table.fill td{padding:0}
+table.fill th{padding:9px 11px}
+table.fill textarea{
+  width:100%; min-height:62px; border:0; padding:9px 11px; font:inherit;
+  font-size:14px; resize:vertical; background:transparent; color:var(--ink);
+  display:block;
+}
+table.fill textarea:focus{outline:2px solid var(--accent); outline-offset:-2px; background:#fbfdfc}
+table.fill td.lbl{padding:9px 11px; font-weight:550; background:#fafcfb; font-size:14px}
+
+/* ---------- glosarium ---------- */
+.gl{
+  border:0; background:#e6f2ef; color:var(--accent3); font:inherit; font-weight:600;
+  padding:0 3px; border-radius:4px; cursor:pointer;
+  border-bottom:2px dotted var(--accent); line-height:inherit;
+}
+.gl:hover{background:#d2e8e2}
+#glpop{
+  position:fixed; inset:auto 0 0 0; z-index:200; background:#fff;
+  border-top:3px solid var(--accent); border-radius:14px 14px 0 0;
+  box-shadow:0 -6px 24px rgba(0,0,0,.18); padding:18px 18px 22px;
+  transform:translateY(102%); transition:transform .22s ease; max-height:60vh; overflow-y:auto;
+}
+#glpop.show{transform:translateY(0)}
+#glpop h5{margin:0 0 6px; font-size:16px; color:var(--accent3)}
+#glpop p{margin:0; font-size:15px; color:var(--ink2)}
+#glpop .x{position:absolute; top:10px; right:12px; border:0; background:#eef3f1;
+  width:30px; height:30px; border-radius:50%; font-size:17px; cursor:pointer; color:var(--ink2)}
+
+/* ---------- buttons ---------- */
+.btn{
+  appearance:none; border:0; border-radius:9px; background:var(--accent); color:#fff;
+  font:inherit; font-weight:600; font-size:14.5px; padding:10px 16px; cursor:pointer;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff; color:var(--accent); border:1.5px solid var(--accent)}
+.btn.sm{padding:7px 12px; font-size:13.5px}
+.btnrow{display:flex; gap:9px; flex-wrap:wrap; margin:14px 0 0}
+
+/* ---------- feedback ---------- */
+.fb{border-radius:9px; padding:11px 13px; margin:13px 0 0; font-size:14.5px; display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg); color:var(--ok); border:1px solid #b6ddc7}
+.fb.bad{background:var(--badbg); color:var(--bad); border:1px solid #edc4c4}
+.fb.hint{background:var(--warnbg); color:var(--warn); border:1px solid #e8d4a8}
+
+/* ---------- nav bawah ---------- */
+.pager{display:flex; justify-content:space-between; gap:10px; margin:34px 0 0;
+  padding-top:18px; border-top:1px solid var(--line)}
+.note{font-size:13.5px; color:var(--ink2); background:#fff; border:1px solid var(--line);
+  border-left:3px solid #b9cdc6; border-radius:8px; padding:11px 13px; margin:0 0 16px}
+figure{margin:0 0 18px; background:#fff; border:1px solid var(--line);
+  border-radius:var(--radius); padding:14px}
+figure svg{display:block; width:100%; height:auto}
+figcaption{font-size:13px; color:var(--ink2); margin-top:10px; line-height:1.5}
+@media(min-width:620px){
+  header.top h1{font-size:25px}
+  h2.sec{font-size:22px}
+  .wrap{padding:0 24px 80px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Biologi · Fase F · Bioteknologi Modern</p>
+    <h1>Dari Gen ke Jarum Suntik</h1>
+    <p class="sub">E-LKPD berbasis masalah: menganalisis produksi insulin rekombinan</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Navigasi bagian">
+  <ul>
+    <li><button data-go="0" aria-selected="true">Beranda<span class="dot"></span></button></li>
+    <li><button data-go="1" aria-selected="false">1 · Masalah<span class="dot"></span></button></li>
+    <li><button data-go="2" aria-selected="false">2 · Rencana<span class="dot"></span></button></li>
+    <li><button data-go="3" aria-selected="false">3 · Penyelidikan<span class="dot"></span></button></li>
+    <li><button data-go="4" aria-selected="false">4 · Hasil<span class="dot"></span></button></li>
+    <li><button data-go="5" aria-selected="false">5 · Refleksi<span class="dot"></span></button></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ PANEL 0 : BERANDA ============ -->
+<section class="panel active" id="p0">
+  <h2 class="sec">Beranda</h2>
+  <p class="lede">E-LKPD ini mengajak kamu menganalisis bagaimana teknologi DNA rekombinan menghasilkan insulin manusia, melalui kasus produksi insulin di Indonesia.</p>
+
+  <div class="card">
+    <span class="tag">Identitas</span>
+    <div class="tbl-scroll">
+      <table class="data">
+        <tbody>
+          <tr><th>Sekolah</th><td contenteditable="true" data-edit="sekolah">(isi nama sekolah)</td></tr>
+          <tr><th>Penyusun</th><td contenteditable="true" data-edit="penyusun">(isi nama penyusun)</td></tr>
+          <tr><th>Mata pelajaran</th><td>Biologi</td></tr>
+          <tr><th>Fase / Kelas</th><td>F / XI&ndash;XII</td></tr>
+          <tr><th>Materi</th><td>Bioteknologi Modern &ndash; Teknologi DNA Rekombinan</td></tr>
+          <tr><th>Model</th><td>Problem-Based Learning</td></tr>
+          <tr><th>Alokasi waktu</th><td contenteditable="true" data-edit="waktu">2 &times; 45 menit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Sel bertanda abu dapat kamu klik lalu sunting langsung di halaman ini. Untuk mengubahnya secara permanen, sunting berkas <code>index.html</code>.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag task">Identitas kelompok</span>
+    <div class="tbl-scroll">
+      <table class="fill data">
+        <thead><tr><th style="width:42%">Peran</th><th>Nama</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Pencari informasi</td><td><textarea data-k="kel1" rows="1" style="min-height:40px"></textarea></td></tr>
+          <tr><td class="lbl">Analis data</td><td><textarea data-k="kel2" rows="1" style="min-height:40px"></textarea></td></tr>
+          <tr><td class="lbl">Penyusun laporan</td><td><textarea data-k="kel3" rows="1" style="min-height:40px"></textarea></td></tr>
+          <tr><td class="lbl">Presenter</td><td><textarea data-k="kel4" rows="1" style="min-height:40px"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>Petunjuk penggunaan</h3>
+  <ol>
+    <li>Kerjakan bagian secara berurutan, dari Sintaks 1 sampai Sintaks 5, dengan menu di bagian atas.</li>
+    <li>Istilah yang <button class="gl" data-gl="gen">bergaris putus-putus</button> dapat kamu ketuk untuk membuka penjelasannya.</li>
+    <li>Semua jawabanmu tersimpan otomatis di peramban perangkat ini. Jangan berganti perangkat di tengah pengerjaan.</li>
+    <li>Setelah selesai, buka Sintaks 5 dan tekan <strong>Unduh semua jawaban</strong>, lalu kumpulkan berkasnya kepada guru.</li>
+    <li>Cantumkan sumber setiap informasi yang kamu ambil dari internet.</li>
+  </ol>
+
+  <h3>Capaian Pembelajaran</h3>
+  <div class="card">
+    <p><strong>Elemen Pemahaman Biologi.</strong> Pada akhir Fase F, murid mampu menganalisis proses bioteknologi modern.</p>
+    <p><strong>Elemen Keterampilan Proses.</strong> Mengamati; mempertanyakan dan memprediksi; merencanakan dan melakukan penyelidikan; memproses dan menganalisis data dan informasi; mengevaluasi dan refleksi; mengomunikasikan hasil.</p>
+    <p class="note">Rumusan di atas adalah parafrase dari Keputusan Kepala BSKAP Nomor 046/H/KR/2025. Cocokkan dengan lampiran resmi sebelum dikutip kata per kata.</p>
+  </div>
+
+  <h3>Tujuan Pembelajaran</h3>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th style="width:52px">No.</th><th>Tujuan</th><th style="width:62px">Level</th></tr></thead>
+      <tbody>
+        <tr><td>TP 1</td><td>Membedakan bioteknologi konvensional dan modern berdasarkan prinsip, teknik, dan produknya.</td><td>C2</td></tr>
+        <tr><td>TP 2</td><td>Menjelaskan urutan tahap teknologi DNA rekombinan, dari isolasi gen sampai pemurnian.</td><td>C2&ndash;C3</td></tr>
+        <tr style="background:#f0f7f5"><td><strong>TP 3</strong></td><td><strong>Menganalisis keterkaitan setiap tahap proses DNA rekombinan dengan kualitas dan kuantitas insulin yang dihasilkan, didukung minimal dua bukti dari sumber.</strong></td><td><strong>C4</strong></td></tr>
+        <tr><td>TP 4</td><td>Merumuskan hipotesis dan mengolah data hasil simulasi menjadi kesimpulan yang konsisten dengan data.</td><td>C4</td></tr>
+        <tr><td>TP 5</td><td>Mengevaluasi manfaat, risiko, serta aspek etika dan kehalalan insulin rekombinan dengan argumen ilmiah.</td><td>C5</td></tr>
+        <tr><td>TP 6</td><td>Mengomunikasikan alur produksi insulin rekombinan secara sistematis dengan istilah ilmiah yang tepat.</td><td>C6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>TP 3 adalah tujuan inti.</strong> Kegiatan B dan C pada Sintaks 3 dirancang khusus untuk mencapainya, dan keduanya memiliki bobot nilai terbesar.</p>
+
+  <div class="pager">
+    <span></span>
+    <button class="btn" data-go="1">Mulai &rarr;</button>
+  </div>
+</section>
+
+<!-- ============ PANEL 1 : SINTAKS 1 ============ -->
+<section class="panel" id="p1">
+  <h2 class="sec">Sintaks 1 &middot; Orientasi pada Masalah</h2>
+  <p class="lede">Indonesia membutuhkan insulin dalam jumlah sangat besar, dan sejak 2024 mulai memproduksinya di dalam negeri. Bagian ini mengajakmu memahami mengapa hal itu penting.</p>
+
+  <div class="slot">
+    <b>Tempat sematan &middot; video pemantik</b>
+    Tempel kode <em>embed</em> video di sini (YouTube, atau video interaktif H5P). Pilih video tentang diabetes dan peran insulin, durasi 2&ndash;4 menit.
+    <code>&lt;iframe width="100%" height="230" src="https://www.youtube.com/embed/KODE_VIDEO"
+  frameborder="0" allowfullscreen&gt;&lt;/iframe&gt;</code>
+  </div>
+
+  <h3>Stimulus A &middot; Data diabetes di Indonesia</h3>
+  <figure>
+    <svg viewBox="0 0 460 250" role="img" aria-label="Grafik batang jumlah penderita diabetes dewasa di Indonesia tahun 2000, 2011, 2024, dan proyeksi 2050">
+      <line x1="46" y1="196" x2="450" y2="196" stroke="#c6d6d0" stroke-width="1.5"/>
+      <line x1="46" y1="30" x2="46" y2="196" stroke="#c6d6d0" stroke-width="1.5"/>
+      <g font-size="10.5" fill="#6b7a74" text-anchor="end">
+        <text x="40" y="200">0</text><text x="40" y="147">10</text>
+        <text x="40" y="94">20</text><text x="40" y="41">30</text>
+      </g>
+      <g stroke="#e8efec" stroke-width="1">
+        <line x1="46" y1="143" x2="450" y2="143"/><line x1="46" y1="90" x2="450" y2="90"/>
+        <line x1="46" y1="37" x2="450" y2="37"/>
+      </g>
+      <g>
+        <rect x="70" y="166" width="62" height="30" rx="3" fill="#8fbfb3"/>
+        <rect x="162" y="157" width="62" height="39" rx="3" fill="#8fbfb3"/>
+        <rect x="254" y="87" width="62" height="109" rx="3" fill="#0f6d5c"/>
+        <rect x="346" y="44" width="62" height="152" rx="3" fill="#0f6d5c" opacity="0.42"/>
+      </g>
+      <g font-size="12" font-weight="650" fill="#15241f" text-anchor="middle">
+        <text x="101" y="160">5,7</text><text x="193" y="151">7,3</text>
+        <text x="285" y="81">20,4</text><text x="377" y="38">28,6</text>
+      </g>
+      <g font-size="11" fill="#4a5a54" text-anchor="middle">
+        <text x="101" y="213">2000</text><text x="193" y="213">2011</text>
+        <text x="285" y="213">2024</text><text x="377" y="213">2050</text>
+        <text x="377" y="226" font-size="9.5" fill="#6b7a74">(proyeksi)</text>
+      </g>
+      <text x="46" y="18" font-size="11" fill="#4a5a54">Juta orang (usia 20&ndash;79 tahun)</text>
+    </svg>
+    <figcaption><strong>Gambar 1.</strong> Jumlah penderita diabetes dewasa di Indonesia. Indonesia menempati peringkat kelima dunia, dan sekitar 73% penderita belum terdiagnosis. Sumber data: <a href="https://diabetesatlas.org/data-by-location/country/indonesia/" target="_blank" rel="noopener">IDF Diabetes Atlas, laman data Indonesia</a>.</figcaption>
+  </figure>
+
+  <h3>Stimulus B &middot; Ringkasan berita</h3>
+  <div class="card stim">
+    <p>Pada Agustus 2024, PT Kalbe Farma menyampaikan bahwa insulin glargine bermerek Ezelin kini diproduksi di dalam negeri oleh anak usahanya, PT Kalbio Global Medika, di Cikarang.</p>
+    <p>Produk ini telah memperoleh sertifikat CPOB dari BPOM dan sertifikat halal, serta masuk Formularium Nasional sehingga dapat ditanggung BPJS Kesehatan. Harganya disebut 30&ndash;50% lebih murah daripada insulin impor, dengan tingkat komponen dalam negeri hampir 50%.</p>
+    <p>Insulin glargine adalah <button class="gl" data-gl="analog">analog insulin</button> kerja panjang yang dibuat dengan <button class="gl" data-gl="rekombinan">teknologi DNA rekombinan</button>.</p>
+    <p style="font-size:13.5px;color:#4a5a54;margin-bottom:0">Baca berita aslinya:
+      <a href="https://health.detik.com/berita-detikhealth/d-7507145/pertama-kalinya-ri-produksi-insulin-lokal-halal-bisa-pakai-bpjs" target="_blank" rel="noopener">detikHealth, 25 Agustus 2024</a> &middot;
+      <a href="https://industri.kontan.co.id/news/kalbe-farma-klbf-produksi-obat-insulin-ezelin-di-dalam-negeri" target="_blank" rel="noopener">Kontan</a></p>
+  </div>
+
+  <h3>Stimulus C &middot; Sejarah singkat insulin</h3>
+  <div class="card stim">
+    <ul>
+      <li>Sejak awal 1920-an, penderita diabetes diobati dengan insulin yang dimurnikan dari <strong>pankreas sapi atau babi</strong>.</li>
+      <li>Pada 1923, dibutuhkan sekitar 10.000 pon kelenjar pankreas (kurang lebih 4,5 ton) untuk menghasilkan 1 pon kristal insulin murni.</li>
+      <li>Pada 1978, perusahaan Genentech berhasil membuat bakteri <em>Escherichia coli</em> menghasilkan insulin manusia. Produk ini dipasarkan Eli Lilly dengan nama <strong>Humulin</strong> dan disetujui FDA pada 1982, menjadi obat pertama hasil teknologi DNA rekombinan.</li>
+    </ul>
+    <p style="font-size:13.5px;color:#4a5a54;margin-bottom:0">Sumber:
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4203937" target="_blank" rel="noopener">Baeshen dkk., 2014</a> &middot;
+      <a href="https://nsf.gov/impacts/rdna-insulin" target="_blank" rel="noopener">NSF &ndash; rDNA and Insulin</a></p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 460 290" role="img" aria-label="Diagram proinsulin yang dipotong menjadi insulin aktif">
+      <text x="10" y="18" font-size="12" font-weight="650" fill="#0b5447">PROINSULIN (satu rantai, belum aktif)</text>
+      <rect x="14" y="32" width="124" height="34" rx="6" fill="#4a7fb5"/>
+      <text x="76" y="54" font-size="12.5" font-weight="650" fill="#fff" text-anchor="middle">Rantai B</text>
+      <rect x="138" y="32" width="150" height="34" rx="6" fill="#d9b44a"/>
+      <text x="213" y="49" font-size="12" font-weight="650" fill="#4a3a00" text-anchor="middle">Peptida C</text>
+      <text x="213" y="61" font-size="9.5" fill="#4a3a00" text-anchor="middle">(penghubung)</text>
+      <rect x="288" y="32" width="112" height="34" rx="6" fill="#2e8f6f"/>
+      <text x="344" y="54" font-size="12.5" font-weight="650" fill="#fff" text-anchor="middle">Rantai A</text>
+      <g stroke="#9b2c2c" stroke-width="2" stroke-dasharray="4 3">
+        <line x1="138" y1="24" x2="138" y2="76"/><line x1="288" y1="24" x2="288" y2="76"/>
+      </g>
+      <text x="213" y="92" font-size="10.5" fill="#9b2c2c" text-anchor="middle">garis merah = tempat pemotongan oleh enzim</text>
+      <path d="M230 102 L230 128 M222 120 L230 130 L238 120" stroke="#4a5a54" stroke-width="2.2" fill="none"/>
+      <text x="246" y="121" font-size="11" fill="#4a5a54">peptida C dibuang</text>
+      <text x="10" y="156" font-size="12" font-weight="650" fill="#0b5447">INSULIN AKTIF (dua rantai)</text>
+      <rect x="62" y="184" width="150" height="34" rx="6" fill="#4a7fb5"/>
+      <text x="137" y="206" font-size="12.5" font-weight="650" fill="#fff" text-anchor="middle">Rantai B &middot; 30 as. amino</text>
+      <rect x="248" y="184" width="150" height="34" rx="6" fill="#2e8f6f"/>
+      <text x="323" y="206" font-size="12.5" font-weight="650" fill="#fff" text-anchor="middle">Rantai A &middot; 21 as. amino</text>
+      <g stroke="#9b2c2c" stroke-width="2.4" fill="none">
+        <path d="M110 184 C110 160 300 160 300 184"/>
+        <path d="M180 218 C180 244 360 244 360 218"/>
+        <path d="M268 184 C276 170 292 170 300 180" stroke-width="2"/>
+      </g>
+      <circle cx="110" cy="184" r="3.4" fill="#9b2c2c"/><circle cx="300" cy="184" r="3.4" fill="#9b2c2c"/>
+      <circle cx="180" cy="218" r="3.4" fill="#9b2c2c"/><circle cx="360" cy="218" r="3.4" fill="#9b2c2c"/>
+      <text x="230" y="158" font-size="10.5" fill="#9b2c2c" text-anchor="middle">ikatan disulfida antar-rantai</text>
+      <text x="270" y="262" font-size="10.5" fill="#9b2c2c" text-anchor="middle">ikatan disulfida</text>
+      <text x="100" y="262" font-size="10.5" fill="#4a5a54">Dua rantai tetap menyatu</text>
+      <text x="100" y="275" font-size="10.5" fill="#4a5a54">karena ikatan disulfida.</text>
+    </svg>
+    <figcaption><strong>Gambar 2.</strong> Insulin dibuat tubuh sebagai satu rantai panjang bernama <button class="gl" data-gl="proinsulin">proinsulin</button>. Peptida C dipotong sehingga tersisa rantai A dan B yang menyatu lewat ikatan disulfida. Pemahaman ini penting: bakteri dapat dibuat menghasilkan proinsulin, tetapi pemotongan dan pelipatannya menjadi langkah tersendiri. Diagram skematis buatan penyusun.</figcaption>
+  </figure>
+
+  <h3>Aktivitas 1 &middot; Pertanyaan pemantik</h3>
+  <div class="card">
+    <span class="tag task">Jawab bersama kelompok</span>
+    <p><strong>1.</strong> Berdasarkan Gambar 1, bagaimana kecenderungan jumlah penderita diabetes di Indonesia? Apa artinya bagi kebutuhan insulin?</p>
+    <textarea data-k="a1_1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>2.</strong> Berdasarkan Stimulus C, sebutkan minimal dua kelemahan insulin dari pankreas hewan jika harus memenuhi kebutuhan sebesar pada Gambar 1.</p>
+    <textarea data-k="a1_2" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>3.</strong> Bagaimana mungkin bakteri, yang tidak pernah memiliki pankreas, dapat menghasilkan insulin <em>manusia</em>? Tulis dugaan awalmu. Jawaban ini akan kamu tinjau lagi di Sintaks 5.</p>
+    <textarea data-k="a1_3" placeholder="Tulis dugaan awalmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <h3>Aktivitas 2 &middot; Konvensional atau modern?</h3>
+  <p><span class="tag tp">TP 1</span></p>
+  <p>Ketuk satu produk untuk memilihnya, lalu ketuk kotak tujuan. Ketuk produk yang sudah terpasang untuk mengembalikannya.</p>
+
+  <div class="card" id="grp">
+    <div id="grp-pool" class="pool" aria-label="Produk yang belum dikelompokkan"></div>
+    <div class="grp-cols">
+      <div class="grp-col" data-bin="konv">
+        <h5>Bioteknologi konvensional</h5>
+        <div class="bin" data-binzone="konv"></div>
+      </div>
+      <div class="grp-col" data-bin="mod">
+        <h5>Bioteknologi modern</h5>
+        <div class="bin" data-binzone="mod"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn sm" id="grp-check">Periksa jawaban</button>
+      <button class="btn sm ghost" id="grp-reset">Ulangi</button>
+    </div>
+    <div class="fb" id="grp-fb"></div>
+  </div>
+
+  <h4>Lengkapi tabel pembanding</h4>
+  <div class="tbl-scroll">
+    <table class="fill">
+      <thead><tr><th style="width:30%">Aspek</th><th>Konvensional</th><th>Modern</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Agen hayati yang digunakan</td><td><textarea data-k="a2_1"></textarea></td><td><textarea data-k="a2_2"></textarea></td></tr>
+        <tr><td class="lbl">Apakah materi genetik diubah?</td><td><textarea data-k="a2_3"></textarea></td><td><textarea data-k="a2_4"></textarea></td></tr>
+        <tr><td class="lbl">Ciri utama prosesnya</td><td><textarea data-k="a2_5"></textarea></td><td><textarea data-k="a2_6"></textarea></td></tr>
+        <tr><td class="lbl">Tingkat ketelitian hasil</td><td><textarea data-k="a2_7"></textarea></td><td><textarea data-k="a2_8"></textarea></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <button class="btn ghost" data-go="0">&larr; Beranda</button>
+    <button class="btn" data-go="2">Sintaks 2 &rarr;</button>
+  </div>
+</section>
+
+<!-- ============ PANEL 2 : SINTAKS 2 ============ -->
+<section class="panel" id="p2">
+  <h2 class="sec">Sintaks 2 &middot; Mengorganisasi Belajar</h2>
+  <p class="lede">Sebelum mencari jawaban, kelompokmu merumuskan satu masalah utama, menyusun hipotesis, dan membagi tugas.</p>
+
+  <h3>Aktivitas 3 &middot; Merumuskan masalah dan hipotesis</h3>
+  <p><span class="tag tp">TP 4</span></p>
+  <div class="card">
+    <p><strong>1. Rumusan masalah.</strong> Tulis dalam bentuk pertanyaan. Contoh pola: <em>&ldquo;Bagaimana tahap-tahap &hellip; menentukan &hellip; insulin yang dihasilkan oleh &hellip;?&rdquo;</em></p>
+    <textarea data-k="a3_1" placeholder="Rumusan masalah kelompok kami..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>2. Hipotesis.</strong> Jawaban sementara atas rumusan masalah di atas. Hipotesis yang baik dapat diuji dengan data, bukan sekadar pendapat.</p>
+    <textarea data-k="a3_2" placeholder="Hipotesis kami..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>3. Informasi yang perlu dicari</strong> untuk menguji hipotesis, minimal tiga hal.</p>
+    <textarea data-k="a3_3" placeholder="a. ...&#10;b. ...&#10;c. ..." style="width:100%;min-height:86px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <div class="slot">
+    <b>Tempat sematan &middot; papan kolaborasi</b>
+    Tempel kode <em>embed</em> Padlet di sini. Buat satu papan berjudul &ldquo;Rumusan Masalah dan Hipotesis&rdquo;, lalu atur izin berbagi menjadi publik agar dapat dibuka murid.
+    <code>&lt;iframe src="https://padlet.com/embed/KODE_PADLET" frameborder="0"
+  style="width:100%;height:480px;display:block"&gt;&lt;/iframe&gt;</code>
+  </div>
+  <p class="note">Setelah menempel hipotesis kelompokmu di papan, baca hipotesis satu kelompok lain dan beri satu tanggapan.</p>
+
+  <h3>Aktivitas 4 &middot; Rencana kerja kelompok</h3>
+  <div class="tbl-scroll">
+    <table class="fill">
+      <thead><tr><th style="width:34%">Tugas</th><th style="width:22%">Penanggung jawab</th><th>Sumber atau alat</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Mencari informasi tahap DNA rekombinan</td><td><textarea data-k="a4_1"></textarea></td><td><textarea data-k="a4_2"></textarea></td></tr>
+        <tr><td class="lbl">Menjalankan simulasi dan mencatat data</td><td><textarea data-k="a4_3"></textarea></td><td><textarea data-k="a4_4"></textarea></td></tr>
+        <tr><td class="lbl">Mengisi tabel analisis (Kegiatan B)</td><td><textarea data-k="a4_5"></textarea></td><td><textarea data-k="a4_6"></textarea></td></tr>
+        <tr><td class="lbl">Menyiapkan infografis dan presentasi</td><td><textarea data-k="a4_7"></textarea></td><td><textarea data-k="a4_8"></textarea></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Glosarium</h3>
+  <p>Ketuk istilah untuk membuka penjelasannya. Istilah yang sama juga aktif di seluruh bagian E-LKPD ini.</p>
+  <div class="card" id="glindex"></div>
+
+  <div class="pager">
+    <button class="btn ghost" data-go="1">&larr; Sintaks 1</button>
+    <button class="btn" data-go="3">Sintaks 3 &rarr;</button>
+  </div>
+</section>
+
+<!-- ============ PANEL 3 : SINTAKS 3 ============ -->
+<section class="panel" id="p3">
+  <h2 class="sec">Sintaks 3 &middot; Membimbing Penyelidikan</h2>
+  <p class="lede">Bagian ini adalah inti E-LKPD. Kamu menelusuri tahap teknologi DNA rekombinan, lalu menganalisis bagaimana setiap tahap menentukan insulin yang dihasilkan.</p>
+
+  <h3>Kegiatan A &middot; Menelusuri alur produksi</h3>
+  <p><span class="tag tp">TP 2</span></p>
+
+  <figure>
+    <svg viewBox="0 0 460 492" role="img" aria-label="Delapan tahap produksi insulin rekombinan">
+      <g font-family="-apple-system,Segoe UI,Roboto,sans-serif">
+
+      <!-- panel 1 -->
+      <rect x="8" y="8" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="26" cy="26" r="11" fill="#0f6d5c"/><text x="26" y="30" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+      <circle cx="81" cy="68" r="26" fill="#f3e2e8" stroke="#c48ea3" stroke-width="1.5"/>
+      <circle cx="81" cy="68" r="12" fill="#fff" stroke="#c48ea3" stroke-width="1.2"/>
+      <rect x="71" y="63" width="20" height="4.5" rx="2" fill="#e08a3c"/>
+      <rect x="74" y="70" width="14" height="4.5" rx="2" fill="#e08a3c"/>
+      <text x="81" y="116" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Gen insulin</text>
+      <text x="81" y="130" font-size="10" fill="#4a5a54" text-anchor="middle">diisolasi atau</text>
+      <text x="81" y="143" font-size="10" fill="#4a5a54" text-anchor="middle">disintesis</text>
+
+      <!-- panel 2 -->
+      <rect x="157" y="8" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="175" cy="26" r="11" fill="#0f6d5c"/><text x="175" y="30" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+      <ellipse cx="230" cy="68" rx="32" ry="20" fill="#e3eef5" stroke="#4a7fb5" stroke-width="1.5"/>
+      <circle cx="230" cy="68" r="11" fill="none" stroke="#2e8f6f" stroke-width="3"/>
+      <text x="230" y="116" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Plasmid diambil</text>
+      <text x="230" y="130" font-size="10" fill="#4a5a54" text-anchor="middle">dari sel bakteri</text>
+
+      <!-- panel 3 -->
+      <rect x="306" y="8" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="324" cy="26" r="11" fill="#0f6d5c"/><text x="324" y="30" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+      <path d="M379 46 A22 22 0 1 1 372 89" fill="none" stroke="#2e8f6f" stroke-width="3.4"/>
+      <rect x="360" y="98" width="24" height="5" rx="2.5" fill="#e08a3c"/>
+      <path d="M392 52 L404 64 M404 52 L392 64" stroke="#9b2c2c" stroke-width="2.4"/>
+      <text x="379" y="124" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Keduanya dipotong</text>
+      <text x="379" y="138" font-size="10" fill="#4a5a54" text-anchor="middle">enzim restriksi sama</text>
+
+      <!-- panel 4 -->
+      <rect x="8" y="166" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="26" cy="184" r="11" fill="#0f6d5c"/><text x="26" y="188" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+      <circle cx="81" cy="226" r="23" fill="none" stroke="#2e8f6f" stroke-width="3.4"/>
+      <path d="M81 203 A23 23 0 0 1 100 215" fill="none" stroke="#e08a3c" stroke-width="4"/>
+      <text x="81" y="274" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Gen disambung</text>
+      <text x="81" y="288" font-size="10" fill="#4a5a54" text-anchor="middle">DNA ligase &rarr;</text>
+      <text x="81" y="301" font-size="10" fill="#4a5a54" text-anchor="middle">plasmid rekombinan</text>
+
+      <!-- panel 5 -->
+      <rect x="157" y="166" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="175" cy="184" r="11" fill="#0f6d5c"/><text x="175" y="188" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+      <ellipse cx="238" cy="226" rx="30" ry="19" fill="#e3eef5" stroke="#4a7fb5" stroke-width="1.5"/>
+      <circle cx="243" cy="226" r="9" fill="none" stroke="#2e8f6f" stroke-width="2.6"/>
+      <path d="M243 219 A9 9 0 0 1 250 223" fill="none" stroke="#e08a3c" stroke-width="2.8"/>
+      <path d="M186 226 L205 226 M199 220 L207 226 L199 232" stroke="#4a5a54" stroke-width="2" fill="none"/>
+      <text x="230" y="274" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Transformasi:</text>
+      <text x="230" y="288" font-size="10" fill="#4a5a54" text-anchor="middle">plasmid masuk ke</text>
+      <text x="230" y="301" font-size="10" fill="#4a5a54" text-anchor="middle">sel inang</text>
+
+      <!-- panel 6 -->
+      <rect x="306" y="166" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="324" cy="184" r="11" fill="#0f6d5c"/><text x="324" y="188" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+      <circle cx="379" cy="226" r="27" fill="#f7f3e4" stroke="#b9a96a" stroke-width="1.5"/>
+      <circle cx="370" cy="218" r="3.6" fill="#0f6d5c"/><circle cx="386" cy="222" r="3.6" fill="#0f6d5c"/>
+      <circle cx="376" cy="234" r="3.6" fill="#0f6d5c"/><circle cx="389" cy="236" r="3.2" fill="#0f6d5c"/>
+      <text x="379" y="274" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Seleksi dengan</text>
+      <text x="379" y="288" font-size="10" fill="#4a5a54" text-anchor="middle">medium antibiotik</text>
+
+      <!-- panel 7 -->
+      <rect x="8" y="324" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="26" cy="342" r="11" fill="#0f6d5c"/><text x="26" y="346" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+      <path d="M62 364 L100 364 L100 404 Q81 418 62 404 Z" fill="#dceef0" stroke="#4a8f9b" stroke-width="1.6"/>
+      <rect x="74" y="354" width="14" height="11" rx="2" fill="#4a8f9b"/>
+      <circle cx="72" cy="392" r="3" fill="#8fd9c6"/><circle cx="84" cy="384" r="3.6" fill="#8fd9c6"/>
+      <circle cx="92" cy="396" r="2.6" fill="#8fd9c6"/>
+      <text x="81" y="432" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Kultur bakteri</text>
+      <text x="81" y="446" font-size="10" fill="#4a5a54" text-anchor="middle">dalam fermentor</text>
+
+      <!-- panel 8 -->
+      <rect x="157" y="324" width="146" height="150" rx="10" fill="#fff" stroke="#d8e3de"/>
+      <circle cx="175" cy="342" r="11" fill="#0f6d5c"/><text x="175" y="346" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+      <path d="M216 356 L244 356 L244 372 L252 388 L252 412 Q252 418 246 418 L214 418 Q208 418 208 412 L208 388 L216 372 Z" fill="#eef3f1" stroke="#6b7a74" stroke-width="1.5"/>
+      <path d="M208 398 L252 398 L252 412 Q252 418 246 418 L214 418 Q208 418 208 412 Z" fill="#e08a3c" opacity="0.6"/>
+      <text x="230" y="432" font-size="11" font-weight="620" fill="#15241f" text-anchor="middle">Ekstraksi dan</text>
+      <text x="230" y="446" font-size="10" fill="#4a5a54" text-anchor="middle">pemurnian insulin</text>
+
+      <!-- keterangan warna -->
+      <rect x="306" y="324" width="146" height="150" rx="10" fill="#fafcfb" stroke="#d8e3de" stroke-dasharray="4 3"/>
+      <text x="320" y="348" font-size="10.5" font-weight="650" fill="#0b5447">Keterangan</text>
+      <rect x="320" y="358" width="18" height="5" rx="2.5" fill="#e08a3c"/>
+      <text x="344" y="364" font-size="10" fill="#4a5a54">gen insulin</text>
+      <circle cx="329" cy="380" r="7" fill="none" stroke="#2e8f6f" stroke-width="2.6"/>
+      <text x="344" y="384" font-size="10" fill="#4a5a54">plasmid (vektor)</text>
+      <ellipse cx="329" cy="400" rx="9" ry="6" fill="#e3eef5" stroke="#4a7fb5" stroke-width="1.4"/>
+      <text x="344" y="404" font-size="10" fill="#4a5a54">sel bakteri</text>
+      <path d="M322 418 L336 432 M336 418 L322 432" stroke="#9b2c2c" stroke-width="2"/>
+      <text x="344" y="428" font-size="10" fill="#4a5a54">enzim restriksi</text>
+      <text x="320" y="454" font-size="9.5" fill="#6b7a74">Urutan 1 dan 2 boleh</text>
+      <text x="320" y="465" font-size="9.5" fill="#6b7a74">dikerjakan bersamaan.</text>
+      </g>
+    </svg>
+    <figcaption><strong>Gambar 3.</strong> Delapan tahap produksi insulin rekombinan pada bakteri. Diagram skematis buatan penyusun. Perhatikan bahwa plasmid dan gen harus dipotong dengan <button class="gl" data-gl="restriksi">enzim restriksi</button> yang sama agar dapat disambung.</figcaption>
+  </figure>
+
+  <div class="slot">
+    <b>Tempat sematan &middot; animasi (opsional)</b>
+    Jika ingin menambah animasi gerak pemotongan dan penyambungan DNA, tempel kodenya di sini. Diagram di atas sudah mencukupi untuk mengerjakan kegiatan berikut.
+  </div>
+
+  <h4>Susun urutan tahap</h4>
+  <p>Urutan kartu di bawah sengaja diacak. Gunakan tombol <strong>&uarr;</strong> dan <strong>&darr;</strong> untuk memperbaikinya, lalu tekan Periksa.</p>
+  <div class="card" id="ord">
+    <ol id="ord-list" class="ordlist"></ol>
+    <div class="btnrow">
+      <button class="btn sm" id="ord-check">Periksa urutan</button>
+      <button class="btn sm ghost" id="ord-shuffle">Acak ulang</button>
+    </div>
+    <div class="fb" id="ord-fb"></div>
+  </div>
+
+  <h3>Kegiatan B &middot; Analisis tahap dan produk</h3>
+  <p><span class="tag tp">TP 3 &middot; kegiatan inti</span></p>
+  <div class="note"><strong>Perhatian.</strong> Kolom terakhir adalah bagian terpenting di seluruh E-LKPD ini. Jangan sekadar menyebut &ldquo;berpengaruh&rdquo;. Jelaskan <em>bagaimana</em> tahap itu memengaruhi <strong>kualitas</strong> (insulin identik dengan insulin manusia, aktif, dan murni) atau <strong>kuantitas</strong> (jumlah insulin yang dihasilkan).</div>
+
+  <div class="tbl-scroll">
+    <table class="fill">
+      <thead>
+        <tr>
+          <th style="width:130px">Tahap</th>
+          <th style="width:150px">Fungsi tahap</th>
+          <th style="width:170px">Jika tahap ini gagal, apa akibatnya?</th>
+          <th style="width:200px">Hubungan dengan kualitas atau kuantitas insulin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lbl">1. Isolasi atau sintesis gen insulin</td><td><textarea data-k="b1a"></textarea></td><td><textarea data-k="b1b"></textarea></td><td><textarea data-k="b1c"></textarea></td></tr>
+        <tr><td class="lbl">2. Pemotongan dengan enzim restriksi</td><td><textarea data-k="b2a"></textarea></td><td><textarea data-k="b2b"></textarea></td><td><textarea data-k="b2c"></textarea></td></tr>
+        <tr><td class="lbl">3. Penyambungan dengan DNA ligase</td><td><textarea data-k="b3a"></textarea></td><td><textarea data-k="b3b"></textarea></td><td><textarea data-k="b3c"></textarea></td></tr>
+        <tr><td class="lbl">4. Transformasi ke sel inang</td><td><textarea data-k="b4a"></textarea></td><td><textarea data-k="b4b"></textarea></td><td><textarea data-k="b4c"></textarea></td></tr>
+        <tr><td class="lbl">5. Seleksi sel rekombinan</td><td><textarea data-k="b5a"></textarea></td><td><textarea data-k="b5b"></textarea></td><td><textarea data-k="b5c"></textarea></td></tr>
+        <tr><td class="lbl">6. Kultur dalam fermentor</td><td><textarea data-k="b6a"></textarea></td><td><textarea data-k="b6b"></textarea></td><td><textarea data-k="b6c"></textarea></td></tr>
+        <tr><td class="lbl">7. Ekstraksi dan pemurnian</td><td><textarea data-k="b7a"></textarea></td><td><textarea data-k="b7b"></textarea></td><td><textarea data-k="b7c"></textarea></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Pertanyaan analisis</h4>
+  <div class="card">
+    <p><strong>1.</strong> Mengapa plasmid dan gen insulin harus dipotong dengan enzim restriksi yang <strong>sama</strong>? Jelaskan akibatnya terhadap keberhasilan penyambungan.</p>
+    <textarea data-k="b_q1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>2.</strong> Plasmid yang digunakan biasanya membawa gen resistensi antibiotik. Bagaimana gen ini membantu tahap seleksi?</p>
+    <textarea data-k="b_q2" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>3.</strong> Bakteri tidak memiliki pankreas. Jelaskan mengapa protein yang dihasilkannya tetap berupa insulin <em>manusia</em>. Kaitkan jawabanmu dengan sifat kode genetik.</p>
+    <textarea data-k="b_q3" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>4.</strong> Tahap mana yang paling menentukan <strong>jumlah</strong> insulin, dan tahap mana yang paling menentukan <strong>kemurniannya</strong>? Dukung jawabanmu dengan minimal dua bukti dari sumber yang kamu baca, dan sebutkan sumbernya.</p>
+    <textarea data-k="b_q4" placeholder="Tulis jawabanmu beserta sumbernya..." style="width:100%;min-height:92px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <h3>Kegiatan C &middot; Memilih &ldquo;pabrik&rdquo; sel</h3>
+  <p><span class="tag tp">TP 3 &middot; TP 4</span></p>
+  <p>Insulin rekombinan diproduksi terutama dengan bakteri <em>Escherichia coli</em> dan khamir <em>Saccharomyces cerevisiae</em>. Peneliti BRIN juga mengembangkan produksi insulin dengan khamir <em>Pichia pastoris</em>.</p>
+
+  <h4>Bacaan C1 &middot; Perbandingan dua sistem</h4>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th style="width:26%">Aspek</th><th><em>E. coli</em> (bakteri)</th><th>Khamir</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bentuk produk di dalam sel</strong></td><td>Prekursor insulin menumpuk sebagai gumpalan protein tak larut (<em>inclusion bodies</em>)</td><td>Prekursor insulin larut dan disekresikan keluar sel, ke medium</td></tr>
+        <tr><td><strong>Langkah setelah panen</strong></td><td>Gumpalan harus dilarutkan lalu dilipat ulang agar protein berbentuk benar</td><td>Prekursor dipisahkan dari medium, lalu diubah menjadi insulin aktif</td></tr>
+        <tr><td><strong>Kelebihan</strong></td><td>Tumbuh cepat, medium sederhana, hasil tinggi, biaya rendah</td><td>Mampu memodifikasi protein setelah translasi; produk lebih mudah terlipat benar</td></tr>
+        <tr><td><strong>Kekurangan</strong></td><td>Tidak membentuk ikatan disulfida di sitoplasma; ada risiko endotoksin</td><td>Pola glikosilasi khas khamir dapat memengaruhi sifat protein</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:#4a5a54">Disusun berdasarkan: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4203937" target="_blank" rel="noopener">Baeshen dkk., 2014, <em>Microbial Cell Factories</em> 13:141</a> (akses terbuka, CC BY 4.0) &middot; <a href="https://link.springer.com/content/pdf/10.1186/s40643-021-00419-w.pdf" target="_blank" rel="noopener">Siew &amp; Zhang, 2021, <em>Bioresources and Bioprocessing</em> 8:65</a> &middot; <a href="https://dbindonesia.kebijakankesehatanindonesia.net/2022/11/biaya-obat-diabetes-bebani-bpjs-brin-teliti-biosimilar-insulin/" target="_blank" rel="noopener">BRIN, riset biosimilar insulin</a></p>
+
+  <h4>Bacaan C2 &middot; Membaca data dari jurnal</h4>
+  <div class="card stim">
+    <p>Buka <strong>Tabel 1</strong> pada artikel Baeshen dkk. (2014) melalui tautan di bawah. Tabel itu membandingkan sistem produksi insulin manusia pada <em>E. coli</em>, <em>S. cerevisiae</em>, dan <em>P. pastoris</em> berdasarkan biomassa, laju pertumbuhan, konsentrasi produk, dan produktivitas.</p>
+    <p style="margin-bottom:0"><a class="btn sm" style="display:inline-block;text-decoration:none;color:#fff" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4203937/table/T1/" target="_blank" rel="noopener">Buka Tabel 1 di jurnal &rarr;</a></p>
+  </div>
+  <div class="note">Artikel ini berbahasa Inggris. Gunakan fitur terjemahan peramban jika perlu. Membaca tabel dari sumber primer adalah bagian dari keterampilan proses, jadi jangan lewati langkah ini.</div>
+
+  <h4>Pertanyaan analisis data</h4>
+  <div class="card">
+    <p><strong>1.</strong> Berdasarkan Tabel 1, sistem mana yang menghasilkan <strong>konsentrasi produk</strong> tertinggi, dan mana yang terendah? Tuliskan juga angkanya beserta satuannya.</p>
+    <textarea data-k="c_q1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>2.</strong> Bandingkan <em>E. coli</em> dan <em>P. pastoris</em> pada tabel tersebut. Apa yang dapat kamu simpulkan tentang alasan peneliti tertarik mengembangkan <em>P. pastoris</em>?</p>
+    <textarea data-k="c_q2" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>3.</strong> <em>E. coli</em> menghasilkan banyak insulin, tetapi dalam bentuk <em>inclusion bodies</em>. Tahap tambahan apa yang diperlukan, dan bagaimana tahap itu memengaruhi biaya serta waktu produksi?</p>
+    <textarea data-k="c_q3" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>4.</strong> Seandainya kamu peneliti di Indonesia, sistem mana yang akan kamu pilih? Susun alasanmu berdasarkan data pada Bacaan C1 dan C2, bukan pendapat semata.</p>
+    <textarea data-k="c_q4" placeholder="Tulis jawabanmu beserta alasan berbasis data..." style="width:100%;min-height:92px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <h3>Kegiatan D &middot; Simulasi transformasi bakteri</h3>
+  <p><span class="tag tp">TP 4</span></p>
+  <p>Bakteri <em>E. coli</em> disiapkan dalam dua kelompok: ada yang diberi plasmid pembawa gen resistensi ampisilin, dan ada yang tidak. Keduanya ditumbuhkan pada medium dengan dan tanpa ampisilin.</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">Langkah 1 &middot; Tulis hipotesismu</h4>
+    <p style="font-size:14.5px">Pada cawan mana kamu memperkirakan koloni bakteri akan tumbuh? Mengapa?</p>
+    <textarea data-k="d_hip" placeholder="Hipotesis kami..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+
+    <h4>Langkah 2 &middot; Isi prediksi tiap cawan</h4>
+    <div class="tbl-scroll">
+      <table class="data">
+        <thead><tr><th style="width:38px">Cawan</th><th>Perlakuan</th><th style="width:112px">Prediksi</th><th>Hasil</th></tr></thead>
+        <tbody id="lab-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn sm" id="lab-run">Jalankan simulasi</button>
+      <button class="btn sm ghost" id="lab-reset">Ulangi</button>
+    </div>
+
+    <div id="lab-dishes" class="dishes"></div>
+    <div class="fb" id="lab-fb"></div>
+
+    <h4>Langkah 3 &middot; Kesimpulan</h4>
+    <p style="font-size:14.5px"><strong>a.</strong> Cawan mana yang isinya <em>hanya</em> bakteri hasil transformasi? Jelaskan dasarnya.</p>
+    <textarea data-k="d_s1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="font-size:14.5px;margin-top:14px"><strong>b.</strong> Apa hubungan prinsip ini dengan tahap seleksi pada produksi insulin (tahap 6 pada Gambar 3)?</p>
+    <textarea data-k="d_s2" placeholder="Tulis jawabanmu..." style="width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="font-size:14.5px;margin-top:14px"><strong>c.</strong> Apakah hasil simulasi sesuai dengan hipotesismu di Langkah 1? Jika tidak, bagian mana yang perlu kamu perbaiki?</p>
+    <textarea data-k="d_s3" placeholder="Tulis jawabanmu..." style="width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <div class="pager">
+    <button class="btn ghost" data-go="2">&larr; Sintaks 2</button>
+    <button class="btn" data-go="4">Sintaks 4 &rarr;</button>
+  </div>
+</section>
+
+<!-- ============ PANEL 4 : SINTAKS 4 ============ -->
+<section class="panel" id="p4">
+  <h2 class="sec">Sintaks 4 &middot; Menyajikan Hasil</h2>
+  <p class="lede">Kelompokmu menilai insulin rekombinan dari berbagai sudut pandang, lalu menyajikan hasil analisis dalam bentuk infografis.</p>
+
+  <h3>Aktivitas 5 &middot; Evaluasi insulin rekombinan</h3>
+  <p><span class="tag tp">TP 5</span></p>
+  <p>Setiap pendapat harus didukung minimal satu bukti dari sumber. Tuliskan sumbernya di kolom terakhir.</p>
+  <div class="tbl-scroll">
+    <table class="fill">
+      <thead><tr><th style="width:130px">Sudut pandang</th><th style="width:160px">Insulin pankreas hewan</th><th style="width:160px">Insulin rekombinan</th><th style="width:130px">Bukti / sumber</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Ketersediaan dan jumlah produksi</td><td><textarea data-k="e1a"></textarea></td><td><textarea data-k="e1b"></textarea></td><td><textarea data-k="e1c"></textarea></td></tr>
+        <tr><td class="lbl">Kemiripan dengan insulin manusia</td><td><textarea data-k="e2a"></textarea></td><td><textarea data-k="e2b"></textarea></td><td><textarea data-k="e2c"></textarea></td></tr>
+        <tr><td class="lbl">Kehalalan dan penerimaan masyarakat</td><td><textarea data-k="e3a"></textarea></td><td><textarea data-k="e3b"></textarea></td><td><textarea data-k="e3c"></textarea></td></tr>
+        <tr><td class="lbl">Biaya dan kemandirian obat nasional</td><td><textarea data-k="e4a"></textarea></td><td><textarea data-k="e4b"></textarea></td><td><textarea data-k="e4c"></textarea></td></tr>
+        <tr><td class="lbl">Keamanan hayati proses produksi</td><td><textarea data-k="e5a"></textarea></td><td><textarea data-k="e5b"></textarea></td><td><textarea data-k="e5c"></textarea></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Pertanyaan evaluasi</h4>
+  <div class="card">
+    <p><strong>1.</strong> Stimulus B menyebut tingkat komponen dalam negeri Ezelin hampir 50%. Menurutmu, bagian produksi mana yang mungkin masih bergantung pada luar negeri? Apa dampaknya bagi kemandirian obat?</p>
+    <textarea data-k="e_q1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>2.</strong> Bakteri rekombinan yang membawa gen resistensi antibiotik harus dikelola dengan aman. Mengapa bakteri ini tidak boleh lepas ke lingkungan?</p>
+    <textarea data-k="e_q2" placeholder="Tulis jawabanmu..." style="width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <h3>Aktivitas 6 &middot; Infografis digital</h3>
+  <p><span class="tag tp">TP 6</span></p>
+  <p>Buat infografis berjudul <strong>&ldquo;Dari Gen ke Jarum Suntik: Perjalanan Insulin Rekombinan&rdquo;</strong>. Centang setiap butir setelah terpenuhi.</p>
+  <div class="card" id="chk">
+    <label><input type="checkbox" data-k="chk1"> Masalah: kebutuhan insulin di Indonesia, dengan data dari Gambar 1</label>
+    <label><input type="checkbox" data-k="chk2"> Alur tahap DNA rekombinan, beserta fungsi singkat setiap tahap</label>
+    <label><input type="checkbox" data-k="chk3"> Satu tahap yang paling menentukan kualitas atau kuantitas insulin, dengan alasannya</label>
+    <label><input type="checkbox" data-k="chk4"> Perbandingan singkat bakteri dan khamir sebagai sel inang</label>
+    <label><input type="checkbox" data-k="chk5"> Evaluasi: satu manfaat dan satu risiko atau tantangan</label>
+    <label><input type="checkbox" data-k="chk6"> Daftar sumber</label>
+    <p id="chk-count" style="margin:12px 0 0;font-size:14px;color:#4a5a54"></p>
+  </div>
+
+  <div class="slot">
+    <b>Tempat sematan &middot; templat infografis</b>
+    Tempel tautan atau kode <em>embed</em> templat Canva di sini.
+    <code>&lt;iframe src="https://www.canva.com/design/KODE/view?embed"
+  style="width:100%;height:420px;border:0" allowfullscreen&gt;&lt;/iframe&gt;</code>
+  </div>
+
+  <div class="slot">
+    <b>Tempat sematan &middot; galeri infografis kelas</b>
+    Tempel kode <em>embed</em> Padlet kedua di sini, sebagai galeri tempat kelompok mengunggah karyanya.
+    <code>&lt;iframe src="https://padlet.com/embed/KODE_GALERI" frameborder="0"
+  style="width:100%;height:480px;display:block"&gt;&lt;/iframe&gt;</code>
+  </div>
+  <p class="note">Setelah mengunggah, beri komentar pada karya dua kelompok lain dengan pola: satu kelebihan, satu saran, satu pertanyaan.</p>
+
+  <div class="pager">
+    <button class="btn ghost" data-go="3">&larr; Sintaks 3</button>
+    <button class="btn" data-go="5">Sintaks 5 &rarr;</button>
+  </div>
+</section>
+
+<!-- ============ PANEL 5 : SINTAKS 5 ============ -->
+<section class="panel" id="p5">
+  <h2 class="sec">Sintaks 5 &middot; Menganalisis dan Mengevaluasi Proses</h2>
+  <p class="lede">Kamu meninjau kembali hipotesis awal, merefleksikan proses belajarmu, lalu mengerjakan uji pemahaman secara mandiri.</p>
+
+  <h3>Aktivitas 7 &middot; Kembali ke hipotesis</h3>
+  <div class="card">
+    <p><strong>1.</strong> Apakah hipotesis kelompokmu di Aktivitas 3 <strong>diterima, diterima sebagian, atau ditolak</strong>? Sebutkan bukti dari Kegiatan B, C, atau D.</p>
+    <textarea data-k="f_q1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:78px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>2.</strong> Di Sintaks 1 kamu menduga bagaimana bakteri bisa menghasilkan insulin manusia. Jawab ulang pertanyaan itu sekarang, lalu sebutkan apa yang berubah dari dugaan awalmu.</p>
+    <div class="note" id="echo-a13" style="margin:10px 0">Dugaan awalmu akan muncul di sini setelah Aktivitas 1 diisi.</div>
+    <textarea data-k="f_q2" placeholder="Jawaban saya sekarang..." style="width:100%;min-height:78px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <h3>Aktivitas 8 &middot; Refleksi</h3>
+  <div class="card">
+    <p><strong>1.</strong> Tahap DNA rekombinan mana yang paling sulit kamu pahami? Bagaimana cara kamu mengatasinya?</p>
+    <textarea data-k="g_q1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>2.</strong> Bagian mana yang paling membantumu memahami materi: diagram, susun urutan, tabel analisis, atau simulasi? Mengapa?</p>
+    <textarea data-k="g_q2" placeholder="Tulis jawabanmu..." style="width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+    <p style="margin-top:14px"><strong>3.</strong> Satu hal baru yang ingin kamu ketahui lebih lanjut tentang bioteknologi modern.</p>
+    <textarea data-k="g_q3" placeholder="Tulis jawabanmu..." style="width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <h3>Uji Pemahaman</h3>
+  <p>Kerjakan sendiri, bukan berkelompok. Lima soal pilihan dengan skor otomatis, dilanjutkan satu soal uraian.</p>
+  <div id="quiz"></div>
+  <div class="card" id="quiz-result" style="display:none"></div>
+
+  <div class="card">
+    <h4 style="margin-top:0">Soal uraian</h4>
+    <p style="font-size:14.5px">Sebuah perusahaan farmasi di Indonesia ingin memproduksi insulin secara mandiri, dari hulu sampai hilir. Berdasarkan seluruh kegiatan di E-LKPD ini, tahap atau aspek apa yang paling perlu diperkuat? Berikan dua alasan yang merujuk pada data atau bacaan yang telah kamu pelajari.</p>
+    <textarea data-k="h_q1" placeholder="Tulis jawabanmu..." style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14.5px;resize:vertical"></textarea>
+  </div>
+
+  <div class="slot">
+    <b>Tempat sematan &middot; rekam jejak untuk guru</b>
+    Situs statis tidak dapat mengirim jawaban ke guru. Agar jawaban terekam otomatis, tempel kode <em>embed</em> Google Forms di sini, lalu minta murid menyalin hasil unduhannya ke formulir tersebut.
+    <code>&lt;iframe src="https://docs.google.com/forms/d/e/KODE_FORM/viewform?embedded=true"
+  width="100%" height="700" frameborder="0"&gt;&lt;/iframe&gt;</code>
+  </div>
+
+  <h3>Kumpulkan jawabanmu</h3>
+  <div class="card">
+    <p>Tekan tombol di bawah untuk mengunduh seluruh jawabanmu sebagai satu berkas teks, lalu kumpulkan kepada guru.</p>
+    <div class="btnrow">
+      <button class="btn" id="dl">Unduh semua jawaban</button>
+      <button class="btn ghost" id="wipe">Hapus semua jawaban</button>
+    </div>
+    <p style="margin:12px 0 0;font-size:13.5px;color:#4a5a54" id="save-info"></p>
+  </div>
+
+  <h3>Rubrik Penilaian</h3>
+  <p>Bobot terbesar ada pada Kegiatan B dan C, karena keduanya langsung mengukur TP 3.</p>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th style="width:150px">Aspek (bobot)</th><th>4 &middot; Sangat baik</th><th>3 &middot; Baik</th><th>2 &middot; Cukup</th><th>1 &middot; Perlu bimbingan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Analisis tahap&ndash;produk</strong><br>Kegiatan B dan C (40%)</td><td>Setiap tahap dikaitkan dengan kualitas atau kuantitas insulin secara logis, didukung dua bukti atau lebih dari sumber</td><td>Sebagian besar tahap dikaitkan dengan benar, didukung satu bukti</td><td>Keterkaitan hanya disebutkan, belum dijelaskan</td><td>Hanya mendeskripsikan tahap, tanpa keterkaitan</td></tr>
+        <tr><td><strong>Urutan dan fungsi tahap</strong><br>Kegiatan A (10%)</td><td>Urutan benar dan semua fungsi tepat</td><td>Urutan benar, satu sampai dua fungsi kurang tepat</td><td>Satu sampai dua tahap tertukar</td><td>Lebih dari dua tahap tertukar</td></tr>
+        <tr><td><strong>Keterampilan proses</strong><br>Aktivitas 3 dan Kegiatan D (20%)</td><td>Hipotesis dapat diuji; data lengkap; kesimpulan konsisten dengan data</td><td>Hipotesis jelas; data lengkap; kesimpulan sebagian kurang tepat</td><td>Hipotesis kurang jelas atau data tidak lengkap</td><td>Tanpa hipotesis atau tanpa data</td></tr>
+        <tr><td><strong>Evaluasi</strong><br>Aktivitas 5 (15%)</td><td>Semua sudut pandang dibahas dengan argumen ilmiah dan sumber</td><td>Sebagian besar dibahas dengan argumen</td><td>Argumen berupa pendapat tanpa bukti</td><td>Tidak diisi atau tidak relevan</td></tr>
+        <tr><td><strong>Infografis</strong><br>Aktivitas 6 (15%)</td><td>Semua butir terpenuhi, istilah ilmiah tepat, sumber lengkap</td><td>Lima butir terpenuhi</td><td>Tiga sampai empat butir terpenuhi</td><td>Kurang dari tiga butir</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><strong>Nilai akhir</strong> = jumlah dari (skor aspek &divide; 4 &times; bobot) &times; 100. Uji pemahaman dinilai terpisah sebagai asesmen sumatif.</p>
+
+  <h3>Daftar Pustaka</h3>
+  <ul style="font-size:14px">
+    <li>Baeshen, N. A., dkk. (2014). Cell factories for insulin production. <em>Microbial Cell Factories</em>, 13, 141. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4203937" target="_blank" rel="noopener">Tautan</a> &mdash; akses terbuka, CC BY 4.0.</li>
+    <li>Siew, Y. Y., &amp; Zhang, W. (2021). Downstream processing of recombinant human insulin and its analogues production from <em>E. coli</em> inclusion bodies. <em>Bioresources and Bioprocessing</em>, 8, 65. <a href="https://link.springer.com/content/pdf/10.1186/s40643-021-00419-w.pdf" target="_blank" rel="noopener">Tautan</a></li>
+    <li>Riggs, A. D. (2020). Making, cloning, and the expression of human insulin genes in bacteria: the path to Humulin. <em>Endocrine Reviews</em>, 42(3), 374&ndash;380. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8152450" target="_blank" rel="noopener">Tautan</a></li>
+    <li>International Diabetes Federation. <em>IDF Diabetes Atlas</em>, laman data Indonesia. <a href="https://diabetesatlas.org/data-by-location/country/indonesia/" target="_blank" rel="noopener">Tautan</a></li>
+    <li>Badan Riset dan Inovasi Nasional. Riset biosimilar insulin, Pusat Riset Rekayasa Genetika. <a href="https://dbindonesia.kebijakankesehatanindonesia.net/2022/11/biaya-obat-diabetes-bebani-bpjs-brin-teliti-biosimilar-insulin/" target="_blank" rel="noopener">Tautan</a></li>
+    <li>detikHealth, 25 Agustus 2024. Berita produksi insulin lokal. <a href="https://health.detik.com/berita-detikhealth/d-7507145/pertama-kalinya-ri-produksi-insulin-lokal-halal-bisa-pakai-bpjs" target="_blank" rel="noopener">Tautan</a></li>
+    <li>National Science Foundation. Biotech pioneers: rDNA and insulin. <a href="https://nsf.gov/impacts/rdna-insulin" target="_blank" rel="noopener">Tautan</a></li>
+    <li>Keputusan Kepala BSKAP Kemendikdasmen Nomor 046/H/KR/2025 tentang Capaian Pembelajaran.</li>
+  </ul>
+  <p class="note">Gambar 1, 2, dan 3 adalah diagram skematis buatan penyusun berdasarkan sumber-sumber di atas, sehingga bebas digunakan dan dimodifikasi untuk keperluan pembelajaran.</p>
+
+  <div class="pager">
+    <button class="btn ghost" data-go="4">&larr; Sintaks 4</button>
+    <button class="btn ghost" data-go="0">Beranda</button>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<div id="glpop" role="dialog" aria-live="polite">
+  <button class="x" id="glclose" aria-label="Tutup">&times;</button>
+  <h5 id="gltitle"></h5>
+  <p id="glbody"></p>
+</div>
+
+<style>
+/* ---------- aktivitas pengelompokan ---------- */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;
+  background:#f3f7f6;border-radius:10px;margin:0 0 14px}
+.pool:empty::after{content:"Semua produk sudah dikelompokkan.";font-size:13.5px;color:#6b7a74}
+.chip{appearance:none;border:1.5px solid #b9cdc6;background:#fff;color:var(--ink);
+  font:inherit;font-size:13.5px;font-weight:550;padding:8px 12px;border-radius:20px;cursor:pointer}
+.chip.sel{background:var(--accent);color:#fff;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(15,109,92,.18)}
+.chip.right{border-color:#4ea87c;background:var(--okbg)}
+.chip.wrong{border-color:#d08a8a;background:var(--badbg)}
+.grp-cols{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:520px){.grp-cols{grid-template-columns:1fr 1fr}}
+.grp-col{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fcfdfd}
+.grp-col h5{margin:0 0 8px;font-size:13.5px;color:var(--accent3);text-align:center}
+.bin{min-height:76px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;
+  border:1.5px dashed #cbdbd5;border-radius:8px;padding:9px;cursor:pointer}
+.bin.armed{border-color:var(--accent);background:#eef7f4}
+.bin:empty::after{content:"ketuk di sini";font-size:12.5px;color:#9aa8a3}
+
+/* ---------- aktivitas urutan ---------- */
+.ordlist{list-style:none;margin:0;padding:0;counter-reset:o}
+.ordlist li{counter-increment:o;display:flex;align-items:center;gap:10px;
+  background:#fff;border:1.5px solid var(--line);border-radius:9px;
+  padding:9px 10px;margin:0 0 8px;font-size:14px}
+.ordlist li::before{content:counter(o);flex:0 0 24px;height:24px;border-radius:50%;
+  background:var(--accent2);color:var(--accent3);font-weight:700;font-size:12.5px;
+  display:flex;align-items:center;justify-content:center}
+.ordlist li span{flex:1;line-height:1.45}
+.ordlist li .mv{display:flex;flex-direction:column;gap:3px}
+.ordlist li .mv button{border:1px solid var(--line);background:#f6f9f8;border-radius:5px;
+  width:30px;height:21px;cursor:pointer;font-size:11px;line-height:1;color:var(--ink2);padding:0}
+.ordlist li.right{border-color:#4ea87c;background:var(--okbg)}
+.ordlist li.wrong{border-color:#d08a8a;background:var(--badbg)}
+
+/* ---------- simulasi cawan ---------- */
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+@media(min-width:560px){.dishes{grid-template-columns:repeat(4,1fr)}}
+.dish{text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 6px}
+.dish svg{width:100%;height:auto;max-width:96px}
+.dish b{display:block;font-size:12.5px;margin:4px 0 1px;color:var(--accent3)}
+.dish em{font-size:11px;color:var(--ink2);font-style:normal;line-height:1.35;display:block}
+select{font:inherit;font-size:13.5px;padding:6px 7px;border:1px solid var(--line);
+  border-radius:7px;background:#fff;color:var(--ink);width:100%}
+td.res{font-size:13px;font-weight:600}
+
+/* ---------- checklist ---------- */
+#chk label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;
+  padding:8px 0;border-bottom:1px solid #eef3f1;cursor:pointer}
+#chk label:last-of-type{border-bottom:0}
+#chk input{margin:3px 0 0;width:18px;height:18px;flex:0 0 18px;accent-color:var(--accent)}
+
+/* ---------- kuis ---------- */
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px;margin:0 0 14px}
+.q .qn{font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 7px}
+.q .qt{margin:0 0 12px;font-size:15px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);
+  border-radius:9px;padding:10px 11px;margin:0 0 7px;cursor:pointer;font-size:14.5px}
+.opt:hover{border-color:#b9cdc6;background:#fafcfb}
+.opt input{margin:2px 0 0;width:17px;height:17px;flex:0 0 17px;accent-color:var(--accent)}
+.opt.ok{border-color:#4ea87c;background:var(--okbg)}
+.opt.no{border-color:#d08a8a;background:var(--badbg)}
+.opt.lock{cursor:default;pointer-events:none}
+.exp{font-size:14px;background:var(--accent2);color:#14433a;border-radius:8px;
+  padding:10px 12px;margin:10px 0 0;display:none}
+.exp.show{display:block}
+.score{font-size:17px;font-weight:650;color:var(--accent3);margin:0 0 6px}
+</style>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ penyimpanan lokal ============ */
+var KEY = "elkpd_insulin_v1";
+var store = {};
+function load(){
+  try{ var r = localStorage.getItem(KEY); if(r) store = JSON.parse(r) || {}; }
+  catch(e){ store = {}; }
+}
+var saveTimer = null;
+function save(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify(store));
+      var si = document.getElementById("save-info");
+      if(si) si.textContent = "Tersimpan otomatis di peramban ini pada " +
+        new Date().toLocaleTimeString("id-ID") + ".";
+    }catch(e){
+      var s2 = document.getElementById("save-info");
+      if(s2) s2.textContent = "Penyimpanan otomatis tidak tersedia di peramban ini. " +
+        "Unduh jawabanmu sebelum menutup halaman.";
+    }
+  }, 350);
+}
+load();
+
+/* pulihkan dan pantau semua kolom isian */
+function bindFields(){
+  var fs = document.querySelectorAll("[data-k]");
+  for(var i=0;i<fs.length;i++){
+    (function(el){
+      var k = el.getAttribute("data-k");
+      if(el.type === "checkbox"){
+        if(store[k] === true) el.checked = true;
+        el.addEventListener("change", function(){ store[k] = el.checked; save(); countChk(); });
+      }else{
+        if(typeof store[k] === "string") el.value = store[k];
+        el.addEventListener("input", function(){ store[k] = el.value; save(); echoA13(); });
+      }
+    })(fs[i]);
+  }
+  var eds = document.querySelectorAll("[data-edit]");
+  for(var j=0;j<eds.length;j++){
+    (function(el){
+      var k = "ed_" + el.getAttribute("data-edit");
+      if(typeof store[k] === "string" && store[k]) el.textContent = store[k];
+      el.addEventListener("blur", function(){ store[k] = el.textContent.trim(); save(); });
+    })(eds[j]);
+  }
+}
+
+/* ============ navigasi antarbagian ============ */
+var panels = document.querySelectorAll(".panel");
+var navBtns = document.querySelectorAll("nav.tabs button");
+function go(n){
+  for(var i=0;i<panels.length;i++) panels[i].classList.toggle("active", i === n);
+  for(var j=0;j<navBtns.length;j++)
+    navBtns[j].setAttribute("aria-selected", j === n ? "true" : "false");
+  if(n > 0){ store["seen_"+n] = true; save(); }
+  marks();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+function marks(){
+  for(var j=1;j<navBtns.length;j++) navBtns[j].classList.toggle("done", store["seen_"+j] === true);
+}
+document.addEventListener("click", function(e){
+  if(!e.target || !e.target.closest) return;
+  var b = e.target.closest("[data-go]");
+  if(b){ go(parseInt(b.getAttribute("data-go"),10)); }
+});
+
+/* ============ glosarium ============ */
+var GL = {
+  gen:["Gen","Bagian DNA yang membawa informasi untuk membuat satu protein tertentu."],
+  plasmid:["Plasmid","DNA berbentuk cincin di luar kromosom bakteri. Plasmid dapat menggandakan diri sendiri dan mudah dipindahkan antarsel, sehingga cocok dipakai sebagai pembawa gen."],
+  vektor:["Vektor","Pembawa yang digunakan untuk memasukkan gen ke dalam sel inang. Plasmid adalah vektor yang paling umum pada bakteri."],
+  restriksi:["Enzim restriksi","Enzim yang memotong DNA pada urutan basa tertentu. Potongannya meninggalkan ujung lengket yang hanya cocok dengan potongan dari enzim yang sama."],
+  ligase:["DNA ligase","Enzim yang menyambung dua potongan DNA dengan membentuk ikatan fosfodiester, sehingga sambungannya menjadi kuat dan permanen."],
+  transformasi:["Transformasi","Masuknya DNA asing dari luar ke dalam sel bakteri, sehingga sifat bakteri itu berubah."],
+  ekspresi:["Ekspresi gen","Proses penerjemahan informasi pada gen menjadi protein, melalui transkripsi dan translasi."],
+  proinsulin:["Proinsulin","Bentuk awal insulin berupa satu rantai panjang yang terdiri atas rantai B, peptida C, dan rantai A. Belum aktif sebelum peptida C dipotong."],
+  analog:["Analog insulin","Insulin yang urutan asam aminonya sedikit diubah agar kerjanya lebih cepat atau lebih panjang daripada insulin manusia biasa. Insulin glargine adalah contoh analog kerja panjang."],
+  rekombinan:["Teknologi DNA rekombinan","Teknik menggabungkan DNA dari dua sumber berbeda, lalu memasukkannya ke sel inang agar sel itu menghasilkan produk yang diinginkan."],
+  endotoksin:["Endotoksin","Zat racun pada dinding luar bakteri tertentu. Zat ini harus dibuang pada tahap pemurnian agar obat aman dipakai."],
+  inclusion:["Inclusion bodies","Gumpalan protein tak larut di dalam sel bakteri. Gumpalan terbentuk ketika protein diproduksi terlalu cepat sehingga tidak terlipat dengan benar."]
+};
+var pop = document.getElementById("glpop");
+document.addEventListener("click", function(e){
+  var g = e.target.closest(".gl");
+  if(g){
+    var d = GL[g.getAttribute("data-gl")];
+    if(!d) return;
+    document.getElementById("gltitle").textContent = d[0];
+    document.getElementById("glbody").textContent = d[1];
+    pop.classList.add("show");
+  }else if(!e.target.closest("#glpop")){
+    pop.classList.remove("show");
+  }
+});
+document.getElementById("glclose").addEventListener("click", function(){ pop.classList.remove("show"); });
+
+/* indeks glosarium di Sintaks 2 */
+(function(){
+  var box = document.getElementById("glindex"); if(!box) return;
+  var keys = Object.keys(GL), h = "";
+  for(var i=0;i<keys.length;i++){
+    h += '<button class="gl" data-gl="'+keys[i]+'" style="margin:0 7px 9px 0">'+GL[keys[i]][0]+'</button>';
+  }
+  box.innerHTML = h;
+})();
+
+/* gaung jawaban Aktivitas 1 nomor 3 di Sintaks 5 */
+function echoA13(){
+  var box = document.getElementById("echo-a13"); if(!box) return;
+  var v = (store["a1_3"] || "").trim();
+  box.innerHTML = v
+    ? "<strong>Dugaan awalmu di Sintaks 1:</strong> " + v.replace(/[<>&]/g, function(c){
+        return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; })
+    : "Dugaan awalmu akan muncul di sini setelah Aktivitas 1 diisi.";
+}
+
+/* ============ Aktivitas 2 : pengelompokan ============ */
+var GRP = [
+  {id:"g1", t:"Tempe", b:"konv"},
+  {id:"g2", t:"Insulin rekombinan", b:"mod"},
+  {id:"g3", t:"Yoghurt", b:"konv"},
+  {id:"g4", t:"Kentang tahan hawar daun", b:"mod"},
+  {id:"g5", t:"Tape ketan", b:"konv"},
+  {id:"g6", t:"Vaksin rekombinan", b:"mod"}
+];
+var grpPlace = store["grp"] || {};
+var grpSel = null;
+
+function grpRender(){
+  var pool = document.getElementById("grp-pool"); if(!pool) return;
+  var bins = {konv:document.querySelector('[data-binzone="konv"]'),
+              mod:document.querySelector('[data-binzone="mod"]')};
+  pool.innerHTML = ""; bins.konv.innerHTML = ""; bins.mod.innerHTML = "";
+  for(var i=0;i<GRP.length;i++){
+    var it = GRP[i];
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = it.t; b.setAttribute("data-id", it.id);
+    if(grpSel === it.id) b.classList.add("sel");
+    (grpPlace[it.id] ? bins[grpPlace[it.id]] : pool).appendChild(b);
+  }
+}
+document.addEventListener("click", function(e){
+  if(!e.target || !e.target.closest) return;
+  /* jika sebuah kartu sedang terpilih, ketukan di mana pun dalam kotak
+     akan menempatkannya, termasuk di atas kartu yang sudah ada */
+  var binFirst = e.target.closest("#grp .bin");
+  if(binFirst && grpSel){
+    grpPlace[grpSel] = binFirst.getAttribute("data-binzone");
+    grpSel = null; store["grp"] = grpPlace; save(); grpRender(); armBins(); return;
+  }
+  var chip = e.target.closest("#grp .chip");
+  if(chip){
+    var id = chip.getAttribute("data-id");
+    if(grpPlace[id]){ delete grpPlace[id]; grpSel = null; }
+    else { grpSel = (grpSel === id) ? null : id; }
+    store["grp"] = grpPlace; save(); grpRender(); armBins(); return;
+  }
+  var bin = e.target.closest("#grp .bin");
+  if(bin && grpSel){
+    grpPlace[grpSel] = bin.getAttribute("data-binzone");
+    grpSel = null; store["grp"] = grpPlace; save(); grpRender(); armBins();
+  }
+});
+function armBins(){
+  var bs = document.querySelectorAll("#grp .bin");
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("armed", grpSel !== null);
+}
+var gc = document.getElementById("grp-check");
+if(gc) gc.addEventListener("click", function(){
+  var fb = document.getElementById("grp-fb"), benar = 0, belum = 0;
+  var chips = document.querySelectorAll("#grp .chip");
+  for(var i=0;i<chips.length;i++){
+    var id = chips[i].getAttribute("data-id");
+    var it = GRP.filter(function(x){ return x.id === id; })[0];
+    chips[i].classList.remove("right","wrong");
+    if(!grpPlace[id]){ belum++; continue; }
+    if(grpPlace[id] === it.b){ chips[i].classList.add("right"); benar++; }
+    else chips[i].classList.add("wrong");
+  }
+  fb.className = "fb show";
+  if(belum){ fb.classList.add("hint");
+    fb.innerHTML = "Masih ada <strong>"+belum+"</strong> produk yang belum dikelompokkan. Lengkapi dulu, lalu periksa lagi."; }
+  else if(benar === GRP.length){ fb.classList.add("ok");
+    fb.innerHTML = "Tepat, keenam produk benar. Perhatikan polanya: produk modern selalu melibatkan perubahan materi genetik secara terarah, sedangkan produk konvensional memanfaatkan aktivitas alami mikroorganisme."; }
+  else { fb.classList.add("bad");
+    fb.innerHTML = "Benar <strong>"+benar+"</strong> dari "+GRP.length+". Petunjuk: tanyakan pada dirimu, apakah pada produk itu ada gen yang sengaja dipindahkan dari satu makhluk hidup ke makhluk hidup lain? Jika ya, produk itu tergolong modern."; }
+});
+var gr = document.getElementById("grp-reset");
+if(gr) gr.addEventListener("click", function(){
+  grpPlace = {}; grpSel = null; store["grp"] = {}; save(); grpRender();
+  document.getElementById("grp-fb").className = "fb";
+});
+
+/* ============ Kegiatan A : urutan tahap ============ */
+var ORD = [
+  {id:1, t:"Gen insulin manusia diisolasi atau disintesis"},
+  {id:2, t:"Plasmid dikeluarkan dari sel bakteri"},
+  {id:3, t:"Plasmid dan gen insulin dipotong dengan enzim restriksi yang sama"},
+  {id:4, t:"Gen insulin disambungkan ke plasmid oleh DNA ligase"},
+  {id:5, t:"Plasmid rekombinan dimasukkan ke sel bakteri (transformasi)"},
+  {id:6, t:"Bakteri pembawa plasmid diseleksi pada medium antibiotik"},
+  {id:7, t:"Bakteri rekombinan dikultur dalam fermentor"},
+  {id:8, t:"Insulin diekstraksi dan dimurnikan"}
+];
+var ordNow = store["ord"] || [3,5,1,8,4,6,2,7];
+
+function ordRender(){
+  var ul = document.getElementById("ord-list"); if(!ul) return;
+  ul.innerHTML = "";
+  for(var i=0;i<ordNow.length;i++){
+    var it = ORD.filter(function(x){ return x.id === ordNow[i]; })[0];
+    var li = document.createElement("li");
+    li.innerHTML = '<span>'+it.t+'</span><span class="mv">'+
+      '<button data-mv="up" data-i="'+i+'" aria-label="Naikkan">&#9650;</button>'+
+      '<button data-mv="dn" data-i="'+i+'" aria-label="Turunkan">&#9660;</button></span>';
+    ul.appendChild(li);
+  }
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-mv]"); if(!b) return;
+  var i = parseInt(b.getAttribute("data-i"),10);
+  var j = b.getAttribute("data-mv") === "up" ? i-1 : i+1;
+  if(j < 0 || j >= ordNow.length) return;
+  var tmp = ordNow[i]; ordNow[i] = ordNow[j]; ordNow[j] = tmp;
+  store["ord"] = ordNow; save(); ordRender();
+  document.getElementById("ord-fb").className = "fb";
+});
+function ordPos(id){ return ordNow.indexOf(id); }
+var oc = document.getElementById("ord-check");
+if(oc) oc.addEventListener("click", function(){
+  var fb = document.getElementById("ord-fb");
+  var head = (ordNow[0] === 1 && ordNow[1] === 2) || (ordNow[0] === 2 && ordNow[1] === 1);
+  var tail = true;
+  for(var k=2;k<8;k++){ if(ordNow[k] !== k+1){ tail = false; break; } }
+  var lis = document.querySelectorAll("#ord-list li");
+  for(var i=0;i<lis.length;i++){
+    lis[i].classList.remove("right","wrong");
+    var ok = (i < 2) ? (ordNow[i] === 1 || ordNow[i] === 2) : (ordNow[i] === i+1);
+    lis[i].classList.add(ok ? "right" : "wrong");
+  }
+  fb.className = "fb show";
+  if(head && tail){
+    fb.classList.add("ok");
+    fb.innerHTML = "Urutannya benar. Catat polanya: <strong>siapkan bahan &rarr; potong &rarr; sambung &rarr; masukkan &rarr; seleksi &rarr; perbanyak &rarr; panen</strong>. Tahap 1 dan 2 memang boleh bertukar karena keduanya penyiapan bahan.";
+  }else{
+    fb.classList.add("hint");
+    var hint;
+    if(ordPos(4) < ordPos(3))
+      hint = "Petunjuk: penyambungan oleh ligase belum bisa terjadi sebelum plasmid dan gen dipotong. Periksa posisi tahap pemotongan.";
+    else if(ordPos(5) < ordPos(4))
+      hint = "Petunjuk: yang dimasukkan ke bakteri adalah <em>plasmid rekombinan</em>. Plasmid itu baru ada setelah gen disambungkan. Periksa posisi tahap transformasi.";
+    else if(ordPos(6) < ordPos(5))
+      hint = "Petunjuk: seleksi bertujuan memisahkan bakteri yang berhasil menerima plasmid. Seleksi hanya mungkin setelah transformasi dilakukan.";
+    else if(ordPos(8) !== 7)
+      hint = "Petunjuk: pemurnian adalah langkah panen, jadi letaknya paling akhir. Periksa tahap terakhirmu.";
+    else if(!head)
+      hint = "Petunjuk: dua tahap pertama adalah penyiapan bahan, yaitu menyiapkan gen insulin dan menyiapkan plasmid.";
+    else
+      hint = "Petunjuk: bandingkan urutanmu dengan Gambar 3 di atas, satu tahap demi satu tahap.";
+    fb.innerHTML = "Belum tepat. Kartu berlatar merah posisinya masih salah.<br><br>" + hint;
+  }
+});
+var os = document.getElementById("ord-shuffle");
+if(os) os.addEventListener("click", function(){
+  ordNow = [3,5,1,8,4,6,2,7].slice();
+  for(var i=ordNow.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1)); var t = ordNow[i]; ordNow[i] = ordNow[j]; ordNow[j] = t;
+  }
+  store["ord"] = ordNow; save(); ordRender();
+  document.getElementById("ord-fb").className = "fb";
+});
+
+/* ============ Kegiatan D : simulasi cawan ============ */
+var LAB = [
+  {n:1, p:false, a:false, t:"banyak", ket:"Tanpa plasmid, tanpa ampisilin"},
+  {n:2, p:false, a:true,  t:"tidak",  ket:"Tanpa plasmid, dengan ampisilin"},
+  {n:3, p:true,  a:false, t:"banyak", ket:"Dengan plasmid, tanpa ampisilin"},
+  {n:4, p:true,  a:true,  t:"sedikit",ket:"Dengan plasmid, dengan ampisilin"}
+];
+function labRows(){
+  var tb = document.getElementById("lab-rows"); if(!tb) return;
+  var h = "";
+  for(var i=0;i<LAB.length;i++){
+    var L = LAB[i];
+    h += '<tr><td><strong>'+L.n+'</strong></td>'+
+      '<td style="font-size:13px;line-height:1.4">'+
+        (L.p?"<strong>+</strong> plasmid":"<strong>&minus;</strong> plasmid")+'<br>'+
+        (L.a?"<strong>+</strong> ampisilin":"<strong>&minus;</strong> ampisilin")+'</td>'+
+      '<td><select data-k="lab_p'+L.n+'"><option value="">pilih</option>'+
+      '<option value="tumbuh">tumbuh</option><option value="tidak">tidak</option></select></td>'+
+      '<td class="res" id="lab-r'+L.n+'">&ndash;</td></tr>';
+  }
+  tb.innerHTML = h;
+}
+function dishSVG(mode){
+  var s = '<svg viewBox="0 0 100 100" role="img"><circle cx="50" cy="50" r="44" fill="#f7f3e4" stroke="#b9a96a" stroke-width="2.5"/>';
+  if(mode === "banyak"){
+    s += '<circle cx="50" cy="50" r="38" fill="#7fae8c" opacity="0.55"/>';
+    var pts = [[36,34],[58,32],[44,48],[64,52],[33,58],[52,68],[68,40],[40,70],[58,54],[46,26],[70,64],[30,45]];
+    for(var i=0;i<pts.length;i++) s += '<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="4.4" fill="#2f6b43"/>';
+  }else if(mode === "sedikit"){
+    var p2 = [[42,40],[60,52],[48,64]];
+    for(var j=0;j<p2.length;j++) s += '<circle cx="'+p2[j][0]+'" cy="'+p2[j][1]+'" r="4.6" fill="#2f6b43"/>';
+  }
+  return s + '</svg>';
+}
+var lr = document.getElementById("lab-run");
+if(lr) lr.addEventListener("click", function(){
+  var kosong = 0, benar = 0;
+  for(var i=0;i<LAB.length;i++) if(!store["lab_p"+LAB[i].n]) kosong++;
+  var fb = document.getElementById("lab-fb");
+  if(kosong){
+    fb.className = "fb show hint";
+    fb.innerHTML = "Isi dulu prediksi untuk keempat cawan, lalu jalankan simulasinya.";
+    return;
+  }
+  var box = document.getElementById("lab-dishes"), h = "";
+  for(var k=0;k<LAB.length;k++){
+    var L = LAB[k];
+    var hasil = L.t === "tidak" ? "tidak" : "tumbuh";
+    var pred = store["lab_p"+L.n];
+    if(pred === hasil) benar++;
+    var cell = document.getElementById("lab-r"+L.n);
+    cell.innerHTML = (L.t === "tidak" ? "tidak tumbuh" : (L.t === "sedikit" ? "tumbuh, sedikit koloni" : "tumbuh lebat")) +
+      (pred === hasil ? ' <span style="color:#16704a">&#10003;</span>' : ' <span style="color:#9b2c2c">&#10007;</span>');
+    h += '<div class="dish">'+dishSVG(L.t)+'<b>Cawan '+L.n+'</b><em>'+L.ket+'</em></div>';
+  }
+  box.innerHTML = h;
+  fb.className = "fb show " + (benar === 4 ? "ok" : "hint");
+  fb.innerHTML = "Prediksimu benar <strong>"+benar+"</strong> dari 4.<br><br>" +
+    "Cawan 1 dan 3 tumbuh lebat karena tidak ada ampisilin yang menyeleksi. Cawan 2 kosong karena bakteri tanpa plasmid tidak tahan ampisilin. " +
+    "Cawan 4 hanya ditumbuhi beberapa koloni, yaitu bakteri yang benar-benar berhasil menerima plasmid. " +
+    "Inilah sebabnya efisiensi transformasi biasanya rendah, dan mengapa tahap seleksi diperlukan.";
+});
+var lrs = document.getElementById("lab-reset");
+if(lrs) lrs.addEventListener("click", function(){
+  for(var i=0;i<LAB.length;i++){
+    store["lab_p"+LAB[i].n] = "";
+    var s = document.querySelector('[data-k="lab_p'+LAB[i].n+'"]'); if(s) s.value = "";
+    var c = document.getElementById("lab-r"+LAB[i].n); if(c) c.innerHTML = "&ndash;";
+  }
+  save();
+  document.getElementById("lab-dishes").innerHTML = "";
+  document.getElementById("lab-fb").className = "fb";
+});
+
+/* ============ pencacah daftar periksa ============ */
+function countChk(){
+  var el = document.getElementById("chk-count"); if(!el) return;
+  var cs = document.querySelectorAll("#chk input[type=checkbox]"), n = 0;
+  for(var i=0;i<cs.length;i++) if(cs[i].checked) n++;
+  el.textContent = n + " dari " + cs.length + " butir terpenuhi." +
+    (n === cs.length ? " Infografismu sudah lengkap." : "");
+}
+
+/* ============ Uji pemahaman ============ */
+var QZ = [
+  { q:"Seorang peneliti memotong plasmid dengan enzim <em>EcoRI</em>, tetapi memotong gen insulin dengan enzim <em>BamHI</em>. Apa yang paling mungkin terjadi?",
+    o:["Gen tersisip, tetapi posisinya terbalik",
+       "Ujung lengket keduanya tidak komplementer, sehingga gen tidak dapat disambung ke plasmid",
+       "Plasmid rekombinan terbentuk, tetapi tidak dapat masuk ke dalam bakteri",
+       "Insulin tetap terbentuk, hanya jumlahnya lebih sedikit"], a:1,
+    e:"Setiap enzim restriksi memotong urutan basa yang berbeda, sehingga ujung lengket yang dihasilkan juga berbeda. Ujung yang tidak komplementer tidak dapat berpasangan, sehingga DNA ligase tidak memiliki sambungan untuk direkatkan." },
+  { q:"Setelah transformasi, bakteri ditumbuhkan pada medium berisi ampisilin. Ternyata tidak ada koloni yang tumbuh sama sekali. Penyebab yang paling mungkin adalah &hellip;",
+    o:["Kadar ampisilin pada medium terlalu rendah",
+       "Semua bakteri memang sudah resistan terhadap ampisilin",
+       "Transformasi gagal, sehingga tidak ada bakteri yang membawa plasmid",
+       "Gen insulin yang disisipkan terlalu panjang"], a:2,
+    e:"Pada medium berampisilin, hanya bakteri yang membawa plasmid beserta gen resistensinya yang dapat bertahan. Tidak adanya koloni menunjukkan tidak ada satu pun sel yang berhasil menerima plasmid." },
+  { q:"Mengapa urutan asam amino insulin yang dihasilkan bakteri sama dengan insulin manusia?",
+    o:["Bakteri memiliki organel yang sama dengan sel pankreas manusia",
+       "Kode genetik bersifat universal, sehingga kodon yang sama diterjemahkan menjadi asam amino yang sama",
+       "Bakteri mengubah DNA-nya sendiri agar menyerupai DNA manusia",
+       "Insulin bakteri sebenarnya berbeda, lalu disamakan pada tahap pemurnian"], a:1,
+    e:"Kode genetik berlaku sama pada hampir semua makhluk hidup. Karena itu gen insulin manusia yang disisipkan ke bakteri diterjemahkan menjadi urutan asam amino yang sama, meskipun bakteri tidak memiliki pankreas." },
+  { q:"Produksi dengan <em>E. coli</em> menghasilkan prekursor insulin berupa <em>inclusion bodies</em>, sedangkan khamir menyekresikannya dalam bentuk larut. Apa pengaruhnya terhadap tahap pemurnian?",
+    o:["Pada <em>E. coli</em> diperlukan pelarutan dan pelipatan ulang protein, sehingga langkahnya lebih panjang",
+       "Pada khamir sel harus dipecah lebih dahulu, sehingga langkahnya lebih panjang",
+       "Jumlah langkah pemurnian keduanya sama saja",
+       "Pada <em>E. coli</em> pemurnian lebih singkat karena proteinnya sudah terlipat benar"], a:0,
+    e:"Gumpalan protein tak larut harus dilarutkan lalu dilipat ulang agar berbentuk benar dan aktif. Dua langkah tambahan ini menambah waktu dan biaya. Produk khamir sudah larut di medium, sehingga dapat langsung dipisahkan." },
+  { q:"Gen insulin yang disisipkan ke bakteri umumnya berupa gen sintetis atau cDNA, bukan potongan DNA genom manusia secara langsung. Alasan yang paling tepat adalah &hellip;",
+    o:["Molekul DNA genom manusia terlalu besar untuk dipotong enzim restriksi",
+       "DNA genom manusia tidak mengandung gen insulin",
+       "Bakteri tidak memiliki mekanisme pembuangan intron, sehingga gen berintron tidak diterjemahkan dengan benar",
+       "Gen sintetis selalu lebih murah daripada mengisolasi gen"], a:2,
+    e:"Gen pada sel manusia mengandung intron yang harus dibuang melalui penyambungan RNA di dalam nukleus. Bakteri tidak memiliki mekanisme itu, sehingga digunakan gen tanpa intron agar protein yang dihasilkan tepat." }
+];
+
+function quizRender(){
+  var box = document.getElementById("quiz"); if(!box) return;
+  var h = "";
+  for(var i=0;i<QZ.length;i++){
+    h += '<div class="q" data-qi="'+i+'"><p class="qn">Soal '+(i+1)+' dari '+QZ.length+'</p>'+
+         '<p class="qt">'+QZ[i].q+'</p>';
+    for(var j=0;j<QZ[i].o.length;j++){
+      h += '<label class="opt" data-oi="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'">'+
+           '<span>'+QZ[i].o[j]+'</span></label>';
+    }
+    h += '<div class="exp"><strong>Pembahasan.</strong> '+QZ[i].e+'</div></div>';
+  }
+  h += '<div class="btnrow" style="margin-bottom:18px">'+
+       '<button class="btn" id="qz-check">Periksa jawaban</button>'+
+       '<button class="btn ghost" id="qz-reset">Kerjakan ulang</button></div>';
+  box.innerHTML = h;
+  for(var k=0;k<QZ.length;k++){
+    var v = store["qz"+k];
+    if(v !== undefined && v !== null && v !== ""){
+      var r = box.querySelector('input[name="q'+k+'"][value="'+v+'"]');
+      if(r) r.checked = true;
+    }
+  }
+}
+document.addEventListener("change", function(e){
+  if(e.target.name && /^q\d+$/.test(e.target.name)){
+    store["qz" + e.target.name.slice(1)] = e.target.value; save();
+  }
+});
+document.addEventListener("click", function(e){
+  if(e.target.id === "qz-check"){
+    var skor = 0, kosong = 0;
+    for(var i=0;i<QZ.length;i++){
+      var qd = document.querySelector('.q[data-qi="'+i+'"]');
+      var opts = qd.querySelectorAll(".opt");
+      var pick = store["qz"+i];
+      if(pick === undefined || pick === null || pick === ""){ kosong++; }
+      for(var j=0;j<opts.length;j++){
+        opts[j].classList.remove("ok","no");
+        opts[j].classList.add("lock");
+        if(j === QZ[i].a) opts[j].classList.add("ok");
+        else if(String(j) === String(pick)) opts[j].classList.add("no");
+      }
+      if(String(pick) === String(QZ[i].a)) skor++;
+      qd.querySelector(".exp").classList.add("show");
+    }
+    var res = document.getElementById("quiz-result");
+    var persen = Math.round(skor / QZ.length * 100);
+    var pesan = persen === 100 ? "Pemahamanmu sudah utuh. Lanjutkan ke soal uraian."
+      : persen >= 60 ? "Pemahamanmu cukup baik. Baca kembali pembahasan soal yang salah, lalu kerjakan soal uraian."
+      : "Sebaiknya kamu tinjau ulang Gambar 3 dan Kegiatan B sebelum mengerjakan soal uraian.";
+    res.style.display = "block";
+    res.innerHTML = '<p class="score">Skor: '+skor+' dari '+QZ.length+' ('+persen+'%)</p>'+
+      '<p style="margin:0;font-size:14.5px">'+pesan+(kosong?' Ada '+kosong+' soal yang belum kamu jawab.':'')+'</p>';
+    store["qz_skor"] = skor + "/" + QZ.length; save();
+    res.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  if(e.target.id === "qz-reset"){
+    for(var m=0;m<QZ.length;m++) store["qz"+m] = "";
+    store["qz_skor"] = ""; save(); quizRender();
+    document.getElementById("quiz-result").style.display = "none";
+  }
+});
+
+/* ============ unduh jawaban ============ */
+function labelOf(el){
+  var td = el.closest("td");
+  if(td){
+    var tr = td.closest("tr"), tbl = td.closest("table");
+    var cells = tr.children, ci = Array.prototype.indexOf.call(cells, td);
+    var head = tbl.querySelectorAll("thead th");
+    var kol = head[ci] ? head[ci].textContent.trim() : "kolom " + (ci+1);
+    var baris = cells[0] ? cells[0].textContent.trim() : "";
+    return (baris ? baris + " | " : "") + kol;
+  }
+  var p = el.previousElementSibling;
+  while(p && !/^(P|H3|H4|LABEL)$/.test(p.tagName)) p = p.previousElementSibling;
+  var t = p ? p.textContent.trim() : el.getAttribute("data-k");
+  return t.length > 150 ? t.slice(0,150) + "..." : t;
+}
+function buildText(){
+  var L = [];
+  L.push("E-LKPD BIOTEKNOLOGI MODERN: INSULIN REKOMBINAN");
+  L.push("Dari Gen ke Jarum Suntik");
+  L.push("Diunduh: " + new Date().toLocaleString("id-ID"));
+  var ed = document.querySelectorAll("[data-edit]");
+  for(var i=0;i<ed.length;i++)
+    L.push(ed[i].getAttribute("data-edit").toUpperCase() + ": " + ed[i].textContent.trim());
+  L.push("");
+  var panelNames = ["BERANDA","SINTAKS 1 - ORIENTASI MASALAH","SINTAKS 2 - MENGORGANISASI BELAJAR",
+    "SINTAKS 3 - PENYELIDIKAN","SINTAKS 4 - MENYAJIKAN HASIL","SINTAKS 5 - REFLEKSI DAN EVALUASI"];
+  for(var pi=0; pi<panels.length; pi++){
+    var fs = panels[pi].querySelectorAll("[data-k]");
+    var chunk = [];
+    for(var k=0;k<fs.length;k++){
+      var el = fs[k], key = el.getAttribute("data-k");
+      var val = (el.type === "checkbox") ? (el.checked ? "[v] ya" : "[ ] belum") : (el.value || "").trim();
+      if(!val || val === "[ ] belum") continue;
+      chunk.push("- " + labelOf(el) + "\n  " + val.replace(/\n/g, "\n  "));
+    }
+    if(pi === 3){
+      var dj = [];
+      for(var d=0;d<LAB.length;d++){
+        var pv = store["lab_p"+LAB[d].n];
+        if(pv) dj.push("  Cawan "+LAB[d].n+" ("+LAB[d].ket+"): prediksi = "+pv);
+      }
+      if(dj.length) chunk.push("- Prediksi simulasi transformasi\n" + dj.join("\n"));
+    }
+    if(pi === 1 && store["grp"]){
+      var gg = [];
+      for(var g=0;g<GRP.length;g++)
+        if(store["grp"][GRP[g].id])
+          gg.push("  " + GRP[g].t + " -> " + (store["grp"][GRP[g].id] === "konv" ? "konvensional" : "modern"));
+      if(gg.length) chunk.push("- Pengelompokan produk (Aktivitas 2)\n" + gg.join("\n"));
+    }
+    if(pi === 3 && store["ord"]){
+      var oo = [];
+      for(var o=0;o<store["ord"].length;o++){
+        var itx = ORD.filter(function(x){ return x.id === store["ord"][o]; })[0];
+        if(itx) oo.push("  " + (o+1) + ". " + itx.t);
+      }
+      if(oo.length) chunk.push("- Urutan tahap menurut murid (Kegiatan A)\n" + oo.join("\n"));
+    }
+    if(pi === 5){
+      var sk = store["qz_skor"];
+      var qa = [];
+      for(var q=0;q<QZ.length;q++){
+        var pk = store["qz"+q];
+        if(pk !== undefined && pk !== null && pk !== "")
+          qa.push("  Soal " + (q+1) + ": pilihan " + "ABCD".charAt(parseInt(pk,10)) +
+            (String(pk) === String(QZ[q].a) ? " (benar)" : " (salah)"));
+      }
+      if(qa.length) chunk.push("- Uji pemahaman pilihan ganda" + (sk ? " | skor " + sk : "") + "\n" + qa.join("\n"));
+    }
+    if(chunk.length){
+      L.push("==================================================");
+      L.push(panelNames[pi]);
+      L.push("==================================================");
+      L.push(chunk.join("\n\n"));
+      L.push("");
+    }
+  }
+  return L.join("\n");
+}
+var dl = document.getElementById("dl");
+if(dl) dl.addEventListener("click", function(){
+  var nama = (store["ed_penyusun"] || "").replace(/[^A-Za-z0-9 _-]/g, "").trim();
+  var f = "Jawaban E-LKPD Insulin" + (nama ? " - " + nama : "") + ".txt";
+  try{
+    var blob = new Blob([buildText()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = f;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }catch(e){
+    var w = window.open("", "_blank");
+    if(w){ w.document.write("<pre style='white-space:pre-wrap;font:14px monospace;padding:16px'>" +
+      buildText().replace(/[<>&]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; }) +
+      "</pre>"); w.document.close(); }
+  }
+});
+var wipe = document.getElementById("wipe");
+if(wipe) wipe.addEventListener("click", function(){
+  if(!confirm("Hapus semua jawaban di perangkat ini? Tindakan ini tidak dapat dibatalkan.")) return;
+  store = {};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ============ mulai ============ */
+grpRender(); ordRender(); labRows(); quizRender();
+bindFields(); countChk(); echoA13(); marks(); armBins();
+
+})();
+</script>
+</body>
+</html>
